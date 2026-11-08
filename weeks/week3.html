@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotrixLab 第五期课后作业 · 第三周（第 8 讲）</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #eef4fb 0%, #f5f7fa 40%, #eaf3ee 100%);
+    color: #1f2937;
+    line-height: 1.75;
+    padding: 32px 4vw 64px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header.card {
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 28px rgba(31,60,110,.08);
+    margin-bottom: 26px;
+  }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: .5px; margin-bottom: 6px; }
+  .sub { color: #6b7280; font-size: 14px; }
+  .sub a { color: #1d4ed8; text-decoration: none; border-bottom: 1px dashed rgba(29,78,216,.45); cursor: pointer; }
+  .sub a:hover { border-bottom-style: solid; }
+  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(22,101,52,.08); color: #166534; border: 1px solid rgba(22,101,52,.18);
+    font-weight: 600;
+  }
+  .chip.blue { background: rgba(29,78,216,.07); color: #1d4ed8; border-color: rgba(29,78,216,.18); }
+  .chip.amber { background: rgba(180,83,9,.08); color: #b45309; border-color: rgba(180,83,9,.2); }
+  .chip.btn {
+    cursor: pointer; user-select: none;
+    background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.28);
+    transition: background .15s;
+  }
+  .chip.btn:hover { background: rgba(29,78,216,.16); }
+  .chip.btn:active { transform: scale(.97); }
+
+  /* 章节 */
+  section { margin-bottom: 30px; }
+  .sec-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .sec-head h2 { font-size: 19px; font-weight: 700; }
+  .sec-head .score {
+    font-size: 12.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 3px 12px; border-radius: 999px;
+  }
+  .q-card {
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+  }
+  .q-card.collapsed { padding: 14px 24px; }
+  .q-title {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 15.5px; font-weight: 600; margin-bottom: 12px;
+    cursor: pointer; user-select: none;
+    border-radius: 8px;
+  }
+  .q-card.collapsed .q-title { margin-bottom: 0; }
+  .q-title:focus-visible { outline: 2px solid rgba(29,78,216,.45); outline-offset: 2px; }
+  .q-title .qno {
+    flex-shrink: 0; min-width: 30px;
+    color: #1d4ed8; font-weight: 800;
+  }
+  .q-title .qtext { flex: 1; }
+  .q-title .pts { color: #9ca3af; font-size: 13px; font-weight: 500; }
+  .q-title .chev {
+    flex-shrink: 0; margin-left: 6px; margin-top: 4px;
+    color: #94a3b8; font-size: 13px;
+    transition: transform .2s ease;
+  }
+  .q-card.collapsed .chev { transform: rotate(-90deg); }
+  .q-card.collapsed .q-body { display: none; }
+  .q-copy {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; margin-left: 4px; margin-top: 1px;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 7px;
+    background: rgba(255,255,255,.7); color: #94a3b8;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s, transform .1s;
+  }
+  .q-copy:hover { background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.3); }
+  .q-copy:active { transform: scale(.9); }
+  .q-copy svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .q-copy.copied { color: #15803d; border-color: rgba(22,163,74,.4); background: rgba(22,163,74,.08); }
+
+  .q-body { font-size: 14.5px; }
+  .q-body .app-desc { font-size: 14px; color: #374151; margin-bottom: 10px; }
+
+  /* 回答 / 证据框：label 外置左上（legend 骑缝式） */
+  .todo {
+    position: relative;
+    border: 1.5px dashed rgba(29,78,216,.35);
+    background: rgba(29,78,216,.04);
+    border-radius: 12px;
+    padding: 16px 18px 14px;
+    margin-top: 20px;
+  }
+  .todo .todo-label {
+    position: absolute; top: -13px; left: 14px;
+    font-size: 12.5px; font-weight: 700;
+    padding: 2px 12px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .todo .todo-label.answer {
+    color: #475569; background: rgba(245,247,250,.97);
+    border: 1px solid rgba(100,116,139,.3);
+  }
+  .todo .todo-label.pending {
+    color: #1d4ed8; background: rgba(228,238,252,.97);
+    border: 1px solid rgba(29,78,216,.32);
+  }
+  .todo textarea {
+    width: 100%; min-height: 96px; resize: vertical;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 10px;
+    background: rgba(255,255,255,.85); color: #1f2937;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13.5px; line-height: 1.6; padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .todo textarea.slim { min-height: 52px; }
+  .todo textarea:focus { outline: 2px solid rgba(29,78,216,.35); }
+
+  /* 截图 / 视频占位 view */
+  .shot {
+    margin: 12px 0 0;
+    border: 1px solid rgba(100,116,139,.22);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,.72);
+  }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    cursor: zoom-in;
+  }
+  .shot video {
+    display: block; width: 100%; height: auto;
+    background: rgba(15,23,42,.05);
+  }
+  .shot figcaption {
+    font-size: 12px; color: #64748b; padding: 6px 12px;
+    border-top: 1px solid rgba(100,116,139,.15);
+  }
+  .shot figcaption code { font-size: 11.5px; }
+  .shot.missing { border-style: dashed; background: rgba(100,116,139,.05); }
+  .shot.missing::before {
+    content: "🖼 待替换图片 / 视频 → " attr(data-file);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 140px; color: #94a3b8; font-size: 13px;
+  }
+
+  /* 图片大图查看层 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(15,23,42,.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 32px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%; max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  }
+  .lightbox .lb-close {
+    position: absolute; top: 18px; right: 22px;
+    font-size: 26px; line-height: 1;
+    color: rgba(255,255,255,.85);
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .lightbox .lb-close:hover { background: rgba(255,255,255,.22); }
+  pre.code {
+    background: rgba(15,23,42,.05);
+    border: 1px solid rgba(100,116,139,.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13px; line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    margin: 10px 0;
+    color: #334155;
+  }
+  pre.code.ascii { white-space: pre; word-break: normal; overflow-wrap: normal; overflow-x: auto; font-size: 12px; }
+  table.ans {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+    margin: 10px 0;
+  }
+  table.ans th, table.ans td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: left;
+    vertical-align: top;
+  }
+  table.ans th { background: rgba(29,78,216,.06); font-weight: 700; text-align: center; }
+  table.ans td.src { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; color: #475569; word-break: break-word; overflow-wrap: anywhere; }
+  table.ans code { font-size: 12px; }
+  footer {
+    text-align: center; color: #94a3b8; font-size: 12.5px; margin-top: 36px;
+  }
+
+  /* 底部答题卡总览 */
+  .sheet {
+    scroll-margin-top: 20px;
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .sheet-toggle {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+    padding: 15px 24px;
+    background: none; border: none; cursor: pointer;
+    font: inherit; color: inherit; text-align: left;
+  }
+  .sheet-toggle:hover { background: rgba(29,78,216,.04); }
+  .sheet-toggle .sheet-title {
+    font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .sheet-toggle .sheet-title .dot {
+    font-size: 11.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 1px 10px; border-radius: 999px;
+  }
+  .sheet-toggle .chev {
+    color: #94a3b8; font-size: 13px; transition: transform .2s ease;
+  }
+  .sheet.collapsed .sheet-toggle .chev { transform: rotate(-90deg); }
+  .sheet-body {
+    display: none; padding: 4px 24px 20px;
+  }
+  .sheet.open .sheet-body { display: block; }
+  table.ref {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: center;
+  }
+  table.ref th { background: rgba(29,78,216,.06); font-weight: 700; }
+  table.ref td.rowhead { font-weight: 700; background: rgba(22,163,74,.05); white-space: nowrap; }
+  table.ref td .ans { color: #15803d; font-weight: 800; }
+  .sheet .sheet-hint { font-size: 12.5px; color: #94a3b8; margin-top: 10px; }
+  code {
+    background: rgba(100,116,139,.12); border-radius: 5px;
+    padding: 1px 6px; font-size: .92em;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: #334155;
+  }
+  .gh-link {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(31,60,110,.12);
+    color: #1f2937;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .gh-link:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(31,60,110,.18); }
+  .gh-link svg { width: 22px; height: 22px; fill: currentColor; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .q-card, header.card { box-shadow: none; backdrop-filter: none; background: #fff; }
+    .q-card.collapsed .q-body { display: block; }
+    .chip.btn, .gh-link { display: none; }
+    .todo textarea { border: 1px solid #94a3b8; }
+  }
+</style>
+</head>
+<body>
+<a class="gh-link" href="https://github.com/Samge0/motrixlab-homework" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" title="GitHub 仓库">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+</a>
+<div class="wrap">
+
+<header class="card">
+  <h1>第三周作业：CartPole 环境分析</h1>
+  <div class="sub">强化学习与仿真软件第五期实训营 · 第 8 讲 Demo 分析方法· 代码版本以 MotrixLab <b>v0.3.0</b> 为准 · <a target="_blank" href="https://my.feishu.cn/wiki/RvvIw6q8DieJ1ikUc0HcgjfQnph?from=from_copylink">飞书文档>></a></div>
+  <div class="chips">
+    <span class="chip">满分 100 分</span>
+    <span class="chip blue">一 任务与交互流程 20 分</span>
+    <span class="chip blue">二 八要素表 40 分</span>
+    <span class="chip blue">三 代码阅读 40 分</span>
+    <span class="chip amber">本周不要求训练 </span>
+    <span class="chip btn" id="toggleAll" role="button" tabindex="0">折叠全部</span>
+  </div>
+</header>
+
+<!-- ============ 一、任务与交互流程 ============ -->
+<section>
+  <div class="sec-head">
+    <h2>一、任务与交互流程（20 分）</h2>
+    <span class="score">3 题 · 20 分</span>
+  </div>
+
+  <!-- 一.1 -->
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">1.</span><span class="qtext">一句话问答 <span class="pts">（4 分）</span></span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="app-desc">策略输出的动作直接作用于哪个部件？</div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">作用于小车的水平滑动关节 slider 上的电机执行器（slide）——策略输出 1 维目标控制量，直接写入该执行器的控制通道，产生沿导轨的水平推力拉动小车。</pre>
+      </div>
+      <div class="app-desc">CartPole 任务希望小车和摆杆保持什么状态？</div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">希望摆杆保持直立不倒（角度始终在 ±0.2 rad 内）、小车保持在导轨中心附近（位置不超出 ±0.8 m），即小车-摆杆系统整体保持动态平衡，让回合尽可能长时间存活（直至 10 s 时间截断）。</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 一.2 -->
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">2.</span><span class="qtext">一个回合的交互流程图 <span class="pts">（12 分）</span></span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="app-desc">要求包含 <code>reset</code>、观测、策略、动作、<code>step</code>、奖励、结束判断；用箭头标出四条关系（每条 3 分）。手绘拍照也可以。</div>
+      <div class="todo">
+        <span class="todo-label pending">流程图 · 手绘拍照放此（下方为文字版）</span>
+        <figure class="shot missing" data-file="diagram_episode">
+          <img src="../assets/week3/diagram_episode.png" alt="一个回合的交互流程图（手绘拍照或绘图导出）">
+        </figure>
+        <pre class="code ascii">                    ┌──────────────────────────────────────────────────┐
+                    │                    一个回合                         │
+                    └──────────────────────────────────────────────────┘
+        ┌──────────┐    ①初始观测      ┌──────────┐      观测 obs       ┌──────────┐
+        │  reset() │ ───────────────▶ │  观测    │ ──────────────────▶ │  策略 π  │
+        │ (随机复位) │   obs = [小车位置, │ [x, θ, ẋ, θ̇]│                  │ (神经网络)│
+        └──────────┘    杆角度,小车速度, │          │ ◀────────────────── └──────────┘
+             ▲          杆角速度]      └──────────┘     ②动作 a (1 维)        │
+             │                                                            │
+             │   ┌──────────┐   物理仿真推进   ┌──────────┐                │
+             │   │  奖励 r  │ ◀───────────── │  step()  │ ◀──────────────┘
+             │   │ (每步 +1) │   计算奖励     │ apply_action│   ②动作传给 step →
+             │   └──────────┘               │ 物理积分   │    写入执行器 actuator_ctrls
+             │        │                     └──────────┘        │
+             │        ▼                           │ 新状态 → update_state()
+             │   ┌──────────────┐                 ▼
+             │   │  结束判断     │ ◀────────  ③新观测 obs'
+             │   │ terminated / │            (作为下一步策略输入)
+             │   │  truncated   │                 │
+             │   └──────────────┘                 ▼
+             │        │ 非 done：进入下一步循环 ────┘
+             │        │
+             └────────┘ ④done：step() 内部自动调用 _reset_done_envs()
+                        → reset() 重新随机复位，开启下一回合</pre>
+      </div>
+      <div class="app-desc">四条关系标注核对：</div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">1. 初始观测从哪里来：reset() 随机复位小车位置/杆角度/两速度（初值加 ±0.01 噪声）后，由 np.concatenate([dof_pos, dof_vel]) 拼成 4 维观测返回。
+2. 动作传给了谁：策略输出的 1 维动作传给 step() → apply_action() 写入小车 slide 电机的 actuator_ctrls 控制通道，由物理引擎执行。
+3. 新观测怎样用于下一步：step() 内 update_state() 由新物理状态生成新观测 obs'，作为下一步策略 π 的输入，形成"观测→策略→动作→step→新观测"闭环。
+4. 回合结束后怎样重新开始：update_state() 判 terminated、_update_truncate() 判 truncated，二者任一为 done 时，step() 末尾的 _reset_done_envs() 自动对该环境调用 reset() 重新随机复位，开始下一回合。</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 一.3 -->
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">3.</span><span class="qtext"><code>terminated</code> 与 <code>truncated</code> <span class="pts">（4 分）</span></span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <table class="ans">
+          <tr><th>标志</th><th>含义（1 分）</th><th>CartPole 触发情形举例（1 分）</th></tr>
+          <tr><td><b>terminated</b></td><td>失败终止：环境自身状态进入"任务失败/异常"条件，回合提前结束，其后状态无继续价值</td><td>杆角度超过 ±0.2 rad（杆要倒了），或小车位置超出 [-0.8, 0.8] m（小车滑出安全区），或角度出现 NaN（仿真发散）</td></tr>
+          <tr><td><b>truncated</b></td><td>时间截断：状态一切正常，仅因达到最大回合时长被人为截断（不属于失败）</td><td>回合存活满 10 秒 = 1000 个控制步（max_episode_seconds=10, ctrl_dt=0.01s, 10/0.01=1000 步）被截断</td></tr>
+        </table>
+        <pre class="code">来源：cartpole_np.py update_state()（terminated 判定）；np/env.py _update_truncate()（truncated 判定）；cfg.py（max_episode_seconds=10, ctrl_dt=0.01）。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 二、八要素表 ============ -->
+<section>
+  <div class="sec-head">
+    <h2>二、八要素表（40 分）</h2>
+    <span class="score">8 行 · 每行 5 分</span>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">表.</span><span class="qtext">要素｜答案｜来源（以 v0.3.0 实际代码为准）</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <table class="ans">
+        <tr><th style="width:80px;">要素</th><th>答案</th><th style="width:230px;">来源</th></tr>
+        <tr>
+          <td><b>智能体</b></td>
+          <td>① 策略控制的对象是 CartPole 场景里的小车（cart）——通过其水平滑动关节 slider 上的电机执行器施加水平力；<br>② 接收 4 维观测 [小车位置, 杆角度, 小车速度, 杆角速度]，输出 1 维连续动作（电机目标控制量，范围 [-3, 3]）</td>
+          <td class="src">cartpole_np.py __init__()（action_space/observation_space）+ apply_action()</td>
+        </tr>
+        <tr>
+          <td><b>环境</b></td>
+          <td>① 主要对象：地面 floor、导轨 rail（capsule）、小车 cart（capsule，slide 关节限位 ±1 m）、摆杆 pole（hinge 关节，限位 ±90°）、1 个 motor 执行器；<br>② 场景文件在同目录 <code>cartpole.xml</code> 中定义，由 <code>cfg.py model_file</code> 指定路径，NpEnv.__init__ 中 <code>mtx.load_model(cfg.model_file)</code> 加载</td>
+          <td class="src">cartpole.xml（worldbody/actuator）<br>cfg.py（model_file）<br>np/env.py __init__（load_model）</td>
+        </tr>
+        <tr>
+          <td><b>观测</b></td>
+          <td>① 共 4 维（np.concatenate([dof_pos(2), dof_vel(2)])，并有 assert obs.shape == (num_envs, 4) 断言）；<br>② 顺序与含义：[0] 小车位置 x (m)（slider）→ [1] 杆角度 θ (rad)（hinge）→ [2] 小车速度 ẋ (m/s) → [3] 杆角速度 θ̇ (rad/s)</td>
+          <td class="src">cartpole_np.py update_state()（obs 拼接 + assert）<br>__init__（observation_space Box(-inf,inf,(4,))）</td>
+        </tr>
+        <tr>
+          <td><b>动作</b></td>
+          <td>① 1 维连续动作，取值范围 [-3.0, 3.0]（action_space Box(-3.0, 3.0, (1,), float32)）；<br>② 作用于小车 slide 电机执行器，写入 actuator_ctrls 作为其目标控制量；物理上表示沿导轨方向施加到小车上的水平推力（XML gear=100，仿真中力 = ctrl × gear）</td>
+          <td class="src">cartpole_np.py __init__（action_space）+ apply_action()<br>cartpole.xml actuator（ctrlrange="-3 3" gear="100" joint="slider"）</td>
+        </tr>
+        <tr>
+          <td><b>奖励</b></td>
+          <td>① 每步固定奖励 reward = 1.0（np.ones），无其他项；<br>② 鼓励"活着"：只要不触发失败终止，每存活一步得 +1 —— 活得越久累计回报越高，即鼓励策略保持平衡、避免杆倒/车出界</td>
+          <td class="src">cartpole_np.py update_state()（reward = np.ones(...)）</td>
+        </tr>
+        <tr>
+          <td><b>初始状态</b></td>
+          <td>① 位置和角度初值：模型初始关节位 [小车位置=0, 杆角度=0]（_init_dof_pos = model.compute_init_dof_pos()，即 XML 默认直立位），加 ±0.01 均匀噪声（reset_noise_scale=0.01）；<br>② 速度初值：全 0（_init_dof_vel = np.zeros），同样加 ±0.01 均匀噪声</td>
+          <td class="src">cartpole_np.py __init__（_init_dof_pos/_init_dof_vel）+ reset()<br>cfg.py（reset_noise_scale=0.01）</td>
+        </tr>
+        <tr>
+          <td><b>终止条件</b></td>
+          <td>① 失败终止（terminated）：杆角度 |θ| > 0.2 rad；小车位置 x &lt; -0.8 或 x &gt; 0.8；杆角度为 NaN（仿真发散）；<br>② 时间截断（truncated）：max_episode_seconds=10 s，ctrl_dt=0.01 s → max_episode_steps = int(10/0.01) = 1000 步，step 计数 ≥ 1000 时截断</td>
+          <td class="src">cartpole_np.py update_state()（terminated 三条件）<br>cfg.py + base.py max_episode_steps 属性<br>np/env.py _update_truncate()</td>
+        </tr>
+        <tr>
+          <td><b>域随机化</b></td>
+          <td>① 被随机设置的只有初始状态噪声：4 个关节位置与 4 个关节速度在初值上加 uniform(-0.01, +0.01)（reset_noise_scale=0.01）；质量/摩擦/重力等物理参数未被随机化（未实现）；<br>② 重新采样时机：每次回合结束被重置时——reset() 内重新采样，即每个新回合开始（含首次 init_state）</td>
+          <td class="src">cartpole_np.py reset()（noise_pos/noise_vel = np.random.uniform）<br>cfg.py（reset_noise_scale）<br>np/env.py _reset_done_envs()（触发时机）</td>
+        </tr>
+      </table>
+      <pre class="code">注：域随机化一行按作业要求注明"未实现"边界——v0.3.0 cartpole 只对初始状态加噪声（reset 随机化），不存在物理参数域随机化；查找位置为 cartpole.xml（质量/摩擦/重力均为固定值）与 cfg.py（无相关随机化字段）。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 三、代码阅读 ============ -->
+<section>
+  <div class="sec-head">
+    <h2>三、代码阅读（40 分）</h2>
+    <span class="score">4 小题 · 每题 10 分</span>
+  </div>
+
+  <!-- 三.1 观测 -->
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">1.</span><span class="qtext">观测 <span class="pts">（10 分）</span></span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="app-desc">截图需能看到文件名。截图位置：<code>motrix_envs/src/motrix_envs/basic/cartpole/cartpole_np.py</code> → <code>update_state()</code>（观测拼接段）与 <code>__init__</code>（observation_space 定义）。</div>
+      <figure class="shot missing" data-file="code1_observation">
+        <img src="../assets/week3/code1_observation.png" alt="生成观测向量的代码截图（cartpole_np.py update_state）">
+      </figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">【按实际顺序列出各分量】（update_state: obs = np.concatenate([dof_pos, dof_vel], axis=-1)）
+1. 小车位置 x —— slider 关节位置（dof_pos[0]）
+2. 杆角度 θ —— hinge 关节角度（dof_pos[1]）
+3. 小车速度 ẋ —— slider 关节速度（dof_vel[0]）
+4. 杆角速度 θ̇ —— hinge 关节角速度（dof_vel[1]）
+
+【各分量物理含义与单位】
+| 分量 | 物理含义 | 单位 |
+| 1 小车位置 | 小车沿导轨偏离原点的位移 | 米 m |
+| 2 杆角度 | 摆杆相对竖直方向的偏角 | 弧度 rad |
+| 3 小车速度 | 小车沿导轨的线速度 | 米/秒 m/s |
+| 4 杆角速度 | 摆杆转动的角速度 | 弧度/秒 rad/s |
+
+【维度核对】
+各分量维度相加：1 + 1 + 1 + 1 = 4
+与 observation_space 定义对照：__init__ 中 self._observation_space = gym.spaces.Box(-np.inf, np.inf, (4,), dtype=np.float32)，shape=(4,)，且 update_state 末尾 assert obs.shape == (self._num_envs, 4) 再断言一次 —— 与逐分量相加结果一致 ✓</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三.2 动作 -->
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">2.</span><span class="qtext">动作 <span class="pts">（10 分）</span></span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="app-desc">截图位置：<code>cartpole_np.py</code> → <code>apply_action()</code>（动作写入执行器）。</div>
+      <figure class="shot missing" data-file="code2_apply_action">
+        <img src="../assets/week3/code2_apply_action.png" alt="把动作传入仿真的代码截图（cartpole_np.py apply_action）">
+      </figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">【动作控制的部件与物理量】
+控制小车 slide 电机执行器（motor，joint="slider"）。apply_action 把 1 维动作直接写入执行器控制通道 actuator_ctrls；该控制量经执行器 gear=100 放大后成为施加在小车上的水平推力（仿真中力 = ctrl × gear），推动小车沿导轨左右移动。
+
+【动作从策略输出到执行器的完整路径】
+策略输出（MLP/Gaussian 网络输出 1 维张量）
+  → wrap 层设备/类型转换（wrap_vec_env.py / wrap_np.py step(): actions.cpu().numpy()，仅张量→numpy 转换，无裁剪无缩放）
+  → NpEnv.step(actions)
+  → apply_action(): state.data.actuator_ctrls = actions（直接赋值，无 clip 无 scale）
+  → 执行器（motor "slide"，XML ctrlrange="-3 3" ctrllimited="true" gear="100" joint="slider"）——引擎把控制量按 gear=100 放大为力，超出 [-3,3] 的值会被 clamp 到 ctrlrange
+  → 物理量：沿导轨方向施加在小车上的水平力（N 量纲的推力）
+
+【三处检查】
+- apply_action()：无裁剪、无缩放 —— 原样写入 actuator_ctrls（代码只有一行赋值 state.data.actuator_ctrls = actions）。
+- cartpole.xml 的 ctrlrange 与 gear：ctrlrange="-3 3" 且 ctrllimited="true"，超出 ±3 的控制量会被引擎截断到该范围；gear="100" 是固定放大倍率（力 = ctrl × 100），属于执行器自身的"缩放"，不是策略侧缩放。
+- 训练配置中的 clip_actions：tasks/cartpole.py 中 skrl 配置显式设 models.policy.clip_actions = False（不裁剪到 action space）；rslrl 配置（RslrlCfg/PPO）中不存在 clip_actions 字段（其 clip_param=0.2 是 PPO 概率比裁剪，与动作裁剪无关）——即两条训练路径都不对动作做额外裁剪。</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三.3 奖励 -->
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">3.</span><span class="qtext">奖励 <span class="pts">（10 分）</span></span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="app-desc">截图位置：<code>cartpole_np.py</code> → <code>update_state()</code>（reward = np.ones 一行）。</div>
+      <figure class="shot missing" data-file="code3_reward">
+        <img src="../assets/week3/code3_reward.png" alt="单步奖励代码截图（cartpole_np.py update_state）">
+      </figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">【累计奖励计算】（每步奖励 = 1，不考虑折扣）
+- 持续 20 步：1 × 20 = 20
+- 持续 80 步：1 × 80 = 80
+
+【为何能鼓励保持平衡】
+回合结束条件是"失败终止"（杆角 &gt; ±0.2 rad / 小车出 ±0.8 m / NaN）或"时间截断"（1000 步）。奖励只数"存活步数"：每多活一步 +1，一旦失败立即终止、回报停止增长。因此最大化累计回报 = 最大化存活步数 = 尽可能不让杆倒下、不让小车滑出边界，也就是把小车和摆杆一直保持在安全范围内（动态平衡），直到 1000 步时间上限拿满 1000 分。回报信号与任务目标（存活/平衡）完全对齐。</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三.4 终止与截断 -->
+  <div class="q-card">
+    <div class="q-title" tabindex="0" role="button" aria-expanded="true"><span class="qno">4.</span><span class="qtext">终止与截断 <span class="pts">（10 分）</span></span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="app-desc">截图位置：<code>cartpole_np.py</code> → <code>update_state()</code>（terminated 判定段）+ <code>np/env.py</code> → <code>_update_truncate()</code>（超时截断）。</div>
+      <figure class="shot missing" data-file="code4_termination">
+        <img src="../assets/week3/code4_termination.png" alt="失败判定与超时截断代码截图">
+      </figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">【分类与判据数值】
+| 情形 | 分类 | 代码判据数值 |
+| ① 杆角度越界 | 失败终止 terminated | np.abs(angle) &gt; 0.2（rad），angle = dof_pos[:,1]；另含 isnan(angle) 发散保护 |
+| ② 小车位置越界 | 失败终止 terminated | cart_pos &lt; -0.8 或 cart_pos &gt; 0.8（m），cart_pos = dof_pos[:,0] |
+| ③ 状态正常但超时 | 时间截断 truncated | info["steps"] &gt;= max_episode_steps = int(max_episode_seconds / ctrl_dt) = int(10 / 0.01) = 1000 步 |
+
+【回合结束后由谁、调用哪个函数重置】
+由基类 NpEnv 在 step() 末尾统一处理：_update_truncate() 置位 truncated 后，step() 调用 _reset_done_envs()，对 done（terminated ∥ truncated）的环境把 steps 清零并调用子类的 reset(data)（cartpole_np.py reset()：初值 ±0.01 噪声重新采样、写回 dof_pos/dof_vel）——即 NpEnv.step() → _reset_done_envs() → CartPoleEnv.reset()，训练循环无需手动 reset。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 答题卡总览（默认折叠） ============ -->
+<section class="sheet collapsed" id="answerSheet">
+  <button class="sheet-toggle" id="sheetToggle" aria-expanded="false" aria-controls="sheetBody">
+    <span class="sheet-title">🗂 答题卡总览 <span class="dot">点击展开</span></span>
+    <span class="chev">▾</span>
+  </button>
+  <div class="sheet-body" id="sheetBody">
+    <table class="ref">
+      <tr><th style="width:120px;">题号</th><th>核心答案速览</th></tr>
+      <tr><td class="rowhead">一.1 部件</td><td style="text-align:left">小车 slider 关节的 slide 电机执行器；期望：杆直立（±0.2 rad 内）+ 车在中心（±0.8 m 内）动态平衡存活</td></tr>
+      <tr><td class="rowhead">一.2 流程图</td><td style="text-align:left">reset→obs→π→a→step→(r,obs')→done 判断；①reset 返回初始 obs ②a 经 apply_action 给执行器 ③obs' 作下一步输入 ④done 后 _reset_done_envs 自动 reset</td></tr>
+      <tr><td class="rowhead">一.3 两标志</td><td style="text-align:left">terminated=失败终止（杆角|θ|&gt;0.2rad/车出±0.8m/NaN）；truncated=时间截断（1000 步=10s，状态正常）</td></tr>
+      <tr><td class="rowhead">二 八要素</td><td style="text-align:left">观测4维[x,θ,ẋ,θ̇]｜动作1维[-3,3]×gear100 水平力｜奖励每步+1｜初值0±0.01噪声｜终止0.2rad/±0.8m/NaN｜截断1000步｜域随机化=仅初始状态噪声（物理参数未实现）｜场景 cartpole.xml</td></tr>
+      <tr><td class="rowhead">三.1 观测</td><td style="text-align:left">concatenate([dof_pos, dof_vel])；1+1+1+1=4 与 Box(-inf,inf,(4,)) 及 assert 一致</td></tr>
+      <tr><td class="rowhead">三.2 动作</td><td style="text-align:left">apply_action 原样写 actuator_ctrls（无裁剪）；XML ctrlrange −3~3 引擎内 clamp + gear=100 放大为力；skrl clip_actions=False、rslrl 无该字段</td></tr>
+      <tr><td class="rowhead">三.3 奖励</td><td style="text-align:left">reward=np.ones：20步=20，80步=80；存活奖励与失败终止耦合 → 活得久=回报高 → 鼓励平衡</td></tr>
+      <tr><td class="rowhead">三.4 终止</td><td style="text-align:left">①②失败终止（0.2 rad / ±0.8 m）；③时间截断（1000 步）；重置=NpEnv.step 末尾 _reset_done_envs() → CartPoleEnv.reset()</td></tr>
+    </table>
+    <div class="sheet-hint">默认折叠 · 点击标题展开 / 收起 · 答案与上文各题一致</div>
+  </div>
+</section>
+
+<footer>MotrixLab 第五期 · 第三周课后作业（第 8 讲 CartPole 环境分析）· 基于 v0.3.0 · 点击题目可折叠 / 展开</footer>
+</div>
+
+<script>
+(function () {
+  var titles = document.querySelectorAll('.q-title');
+  titles.forEach(function (t) {
+    var toggle = function () {
+      var card = t.closest('.q-card');
+      var collapsed = card.classList.toggle('collapsed');
+      t.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      syncBtn();
+    };
+    t.addEventListener('click', toggle);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  var btn = document.getElementById('toggleAll');
+  var cards = function () { return Array.prototype.slice.call(document.querySelectorAll('.q-card')); };
+  var syncBtn = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    btn.textContent = open ? '折叠全部' : '展开全部';
+  };
+  var toggleAll = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    cards().forEach(function (c) {
+      c.classList.toggle('collapsed', open);
+      var t = c.querySelector('.q-title');
+      if (t) t.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    syncBtn();
+  };
+  btn.addEventListener('click', toggleAll);
+  btn.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAll(); }
+  });
+
+  // 截图/视频占位探测：png 或 mp4 任一存在即显示，都没有则保持占位态
+  document.querySelectorAll('figure.shot').forEach(function (fig) {
+    var base = fig.getAttribute('data-file');
+    var img = fig.querySelector('img');
+    var video = fig.querySelector('video');
+    function settle() {
+      var okImg = img && img.complete && img.naturalWidth > 0;
+      var okVid = video && video.readyState >= 2;
+      if (okImg || okVid) {
+        fig.classList.remove('missing');
+        if (img) img.style.display = okImg ? '' : 'none';
+        if (video) video.style.display = okVid ? '' : 'none';
+      } else {
+        fig.classList.add('missing');
+        if (img) img.style.display = 'none';
+        if (video) video.style.display = 'none';
+      }
+    }
+    if (img) { img.addEventListener('load', settle); img.addEventListener('error', settle); }
+    if (video) { video.addEventListener('loadeddata', settle); video.addEventListener('error', settle); }
+    settle();
+  });
+
+  // 每题复制按钮：复制题干 + 回答内容
+  function buildCopyText(card) {
+    var title = card.querySelector('.q-title');
+    var qno = title.querySelector('.qno');
+    var qtext = title.querySelector('.qtext');
+    var lines = [];
+    var no = qno ? qno.textContent.trim() : '';
+    var q = qtext ? qtext.textContent.replace(/\s+/g, ' ').trim() : '';
+    lines.push(no ? no + ' ' + q : q);
+    var body = card.querySelector('.q-body');
+    if (body) {
+      body.querySelectorAll('.app-desc').forEach(function (el) {
+        lines.push(el.textContent.replace(/\s+/g, ' ').trim());
+      });
+    }
+    var todo = card.querySelector('.todo');
+    if (todo) {
+      lines.push('回答内容：');
+      todo.querySelectorAll('pre.code, table.ans tr').forEach(function (el) {
+        if (el.tagName === 'TR') {
+          var cells = el.querySelectorAll('th, td');
+          var row = [];
+          cells.forEach(function (c) { row.push(c.textContent.replace(/\s+/g, ' ').trim()); });
+          lines.push(row.join(' | '));
+        } else {
+          lines.push(el.textContent.trimEnd());
+        }
+      });
+    }
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll('.q-copy').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();  // 不触发题目折叠
+      var card = btn.closest('.q-card');
+      var text = buildCopyText(card);
+      var done = function () {
+        btn.classList.add('copied');
+        btn.title = '已复制';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.title = '复制题目';
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  // 底部答题卡总览折叠
+  var sheet = document.getElementById('answerSheet');
+  var sheetToggle = document.getElementById('sheetToggle');
+  sheetToggle.addEventListener('click', function () {
+    var open = sheet.classList.toggle('open');
+    sheet.classList.toggle('collapsed', !open);
+    sheetToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 图片大图查看（lightbox）
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = '<img alt="大图预览"><span class="lb-close" title="关闭">×</span>';
+  document.body.appendChild(lightbox);
+  var lbImg = lightbox.querySelector('img');
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lbImg.src = '';
+  }
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      if (!img.complete || img.naturalWidth === 0) return;
+      lbImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
