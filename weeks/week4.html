@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotrixLab 第五期课后作业 · 第四周（第 9 讲）</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #eef4fb 0%, #f5f7fa 40%, #eaf3ee 100%);
+    color: #1f2937;
+    line-height: 1.75;
+    padding: 32px 4vw 64px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header.card {
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 28px rgba(31,60,110,.08);
+    margin-bottom: 26px;
+  }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: .5px; margin-bottom: 6px; }
+  .sub { color: #6b7280; font-size: 14px; }
+  .sub a { color: #1d4ed8; text-decoration: none; border-bottom: 1px dashed rgba(29,78,216,.45); cursor: pointer; }
+  .sub a:hover { border-bottom-style: solid; }
+  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(22,101,52,.08); color: #166534; border: 1px solid rgba(22,101,52,.18);
+    font-weight: 600;
+  }
+  .chip.blue { background: rgba(29,78,216,.07); color: #1d4ed8; border-color: rgba(29,78,216,.18); }
+  .chip.amber { background: rgba(180,83,9,.08); color: #b45309; border-color: rgba(180,83,9,.2); }
+  .chip.btn {
+    cursor: pointer; user-select: none;
+    background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.28);
+    transition: background .15s;
+  }
+  .chip.btn:hover { background: rgba(29,78,216,.16); }
+  .chip.btn:active { transform: scale(.97); }
+
+  /* 章节 */
+  section { margin-bottom: 30px; }
+  .sec-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .sec-head h2 { font-size: 19px; font-weight: 700; }
+  .sec-head .score {
+    font-size: 12.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 3px 12px; border-radius: 999px;
+  }
+  .q-card {
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+  }
+  .q-card.collapsed { padding: 14px 24px; }
+  .q-title {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 15.5px; font-weight: 600; margin-bottom: 12px;
+    cursor: pointer; user-select: none;
+    border-radius: 8px;
+  }
+  .q-card.collapsed .q-title { margin-bottom: 0; }
+  .q-title:focus-visible { outline: 2px solid rgba(29,78,216,.45); outline-offset: 2px; }
+  .q-title .qno {
+    flex-shrink: 0; min-width: 30px;
+    color: #1d4ed8; font-weight: 800;
+  }
+  .q-title .qtext { flex: 1; }
+  .q-title .pts { color: #9ca3af; font-size: 13px; font-weight: 500; }
+  .q-title .chev {
+    flex-shrink: 0; margin-left: 6px; margin-top: 4px;
+    color: #94a3b8; font-size: 13px;
+    transition: transform .2s ease;
+  }
+  .q-card.collapsed .chev { transform: rotate(-90deg); }
+  .q-card.collapsed .q-body { display: none; }
+  .q-copy {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; margin-left: 4px; margin-top: 1px;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 7px;
+    background: rgba(255,255,255,.7); color: #94a3b8;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s, transform .1s;
+  }
+  .q-copy:hover { background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.3); }
+  .q-copy:active { transform: scale(.9); }
+  .q-copy svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .q-copy.copied { color: #15803d; border-color: rgba(22,163,74,.4); background: rgba(22,163,74,.08); }
+
+  .q-body { font-size: 14.5px; }
+  .q-body .app-desc { font-size: 14px; color: #374151; margin-bottom: 10px; }
+
+  /* 回答 / 证据框：label 外置左上（legend 骑缝式） */
+  .todo {
+    position: relative;
+    border: 1.5px dashed rgba(29,78,216,.35);
+    background: rgba(29,78,216,.04);
+    border-radius: 12px;
+    padding: 16px 18px 14px;
+    margin-top: 20px;
+  }
+  .todo .todo-label {
+    position: absolute; top: -13px; left: 14px;
+    font-size: 12.5px; font-weight: 700;
+    padding: 2px 12px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .todo .todo-label.answer {
+    color: #475569; background: rgba(245,247,250,.97);
+    border: 1px solid rgba(100,116,139,.3);
+  }
+  .todo .todo-label.pending {
+    color: #1d4ed8; background: rgba(228,238,252,.97);
+    border: 1px solid rgba(29,78,216,.32);
+  }
+  .todo textarea {
+    width: 100%; min-height: 96px; resize: vertical;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 10px;
+    background: rgba(255,255,255,.85); color: #1f2937;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13.5px; line-height: 1.6; padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .todo textarea.slim { min-height: 52px; }
+  .todo textarea:focus { outline: 2px solid rgba(29,78,216,.35); }
+
+  /* 截图 / 视频占位 view */
+  .shot {
+    margin: 12px 0 0;
+    border: 1px solid rgba(100,116,139,.22);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,.72);
+  }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    cursor: zoom-in;
+  }
+  .shot video {
+    display: block; width: 100%; height: auto;
+    background: rgba(15,23,42,.05);
+  }
+  .shot figcaption {
+    font-size: 12px; color: #64748b; padding: 6px 12px;
+    border-top: 1px solid rgba(100,116,139,.15);
+  }
+  .shot figcaption code { font-size: 11.5px; }
+  .shot.missing { border-style: dashed; background: rgba(100,116,139,.05); }
+  .shot.missing::before {
+    content: "证据文件 → " attr(data-file);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 140px; color: #94a3b8; font-size: 13px;
+  }
+
+  /* 图片大图查看层 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(15,23,42,.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 32px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%; max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  }
+  .lightbox .lb-close {
+    position: absolute; top: 18px; right: 22px;
+    font-size: 26px; line-height: 1;
+    color: rgba(255,255,255,.85);
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .lightbox .lb-close:hover { background: rgba(255,255,255,.22); }
+  pre.code {
+    background: rgba(15,23,42,.05);
+    border: 1px solid rgba(100,116,139,.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13px; line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    margin: 10px 0;
+    color: #334155;
+  }
+  pre.code.ascii { white-space: pre; word-break: normal; overflow-wrap: normal; overflow-x: auto; font-size: 12px; }
+  table.ans {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+    margin: 10px 0;
+  }
+  table.ans th, table.ans td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: left;
+    vertical-align: top;
+  }
+  table.ans th { background: rgba(29,78,216,.06); font-weight: 700; text-align: center; }
+  table.ans td.src { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; color: #475569; word-break: break-word; overflow-wrap: anywhere; }
+  table.ans code { font-size: 12px; }
+  footer {
+    text-align: center; color: #94a3b8; font-size: 12.5px; margin-top: 36px;
+  }
+
+  /* 底部答题卡总览 */
+  .sheet {
+    scroll-margin-top: 20px;
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .sheet-toggle {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+    padding: 15px 24px;
+    background: none; border: none; cursor: pointer;
+    font: inherit; color: inherit; text-align: left;
+  }
+  .sheet-toggle:hover { background: rgba(29,78,216,.04); }
+  .sheet-toggle .sheet-title {
+    font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .sheet-toggle .sheet-title .dot {
+    font-size: 11.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 1px 10px; border-radius: 999px;
+  }
+  .sheet-toggle .chev {
+    color: #94a3b8; font-size: 13px; transition: transform .2s ease;
+  }
+  .sheet.collapsed .sheet-toggle .chev { transform: rotate(-90deg); }
+  .sheet-body {
+    display: none; padding: 4px 24px 20px;
+  }
+  .sheet.open .sheet-body { display: block; }
+  table.ref {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: center;
+  }
+  table.ref th { background: rgba(29,78,216,.06); font-weight: 700; }
+  table.ref td.rowhead { font-weight: 700; background: rgba(22,163,74,.05); white-space: nowrap; }
+  table.ref td .ans { color: #15803d; font-weight: 800; }
+  .sheet .sheet-hint { font-size: 12.5px; color: #94a3b8; margin-top: 10px; }
+  code {
+    background: rgba(100,116,139,.12); border-radius: 5px;
+    padding: 1px 6px; font-size: .92em;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: #334155;
+  }
+  .gh-link {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(31,60,110,.12);
+    color: #1f2937;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .gh-link:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(31,60,110,.18); }
+  .gh-link svg { width: 22px; height: 22px; fill: currentColor; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .q-card, header.card { box-shadow: none; backdrop-filter: none; background: #fff; }
+    .q-card.collapsed .q-body { display: block; }
+    .chip.btn, .gh-link { display: none; }
+    .todo textarea { border: 1px solid #94a3b8; }
+  }
+</style>
+</head>
+<body>
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="card">
+  <h1>📚 MotrixLab 第五期课后作业 · 第四周（第 9 讲）</h1>
+  <p class="sub">基础控制 Demo：倒立摆 · 单摆 · 双连杆 + dm-reacher 分析 · 代码版本以 <b>MotrixLab v0.3.0</b> 为准（与课件不一致处以仓库为准） · <a href="https://my.feishu.cn/wiki/Emwbwf1hdix8bmkXRi6cU2crnJc" target="_blank">飞书作业原文 ↗</a></p>
+  <div class="chips">
+    <span class="chip">满分 100 分</span>
+    <span class="chip blue">CartPole · Pendulum · Acrobot · dm-reacher</span>
+    <span class="chip btn" id="toggleAll" role="button" tabindex="0">折叠全部</span>
+  </div>
+</header>
+
+<!-- ==================== 一 ==================== -->
+<section>
+  <div class="sec-head"><h2>一、三个 Demo 的运行与比较</h2><span class="score">35 分</span></div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.1</span><span class="qtext">训练并回放 CartPole、Pendulum、Acrobot（每任务 5 项 × 3 任务）</span><span class="pts">15 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+
+      <p class="app-desc"><b>CartPole</b>（可沿用第二周训练结果）</p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 训练命令（v0.3.0 默认 rllib=skrl）
+uv run scripts/train.py --env cartpole --rllib skrl --seed 0
+
+# 回放命令（--policy 传入训练产出的 best_agent）
+uv run scripts/play.py --env cartpole --rllib skrl --policy runs/cartpole/26-10-31_23-06-12-879467_PPO/checkpoints/best_agent.pt</pre>
+      </div>
+      <figure class="shot missing" data-file="cartpole_log"><img src="../assets/week4/cartpole_log.png" alt="CartPole 训练结束日志"><video src="../assets/week4/cartpole_log.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label pending">训练与回放证据 · 日志 / 曲线 / 视频 / 模型文件路径</span>
+        <textarea class="slim" placeholder="CartPole 模型文件路径，例如 runs/cartpole/2026xxxx_xxxxxx/checkpoints/best_agent.pt">runs/cartpole/26-10-31_23-06-12-879467_PPO/checkpoints/best_agent.pt</textarea>
+      </div>
+      <figure class="shot missing" data-file="cartpole_tb"><img src="../assets/week4/cartpole_tb.png" alt="CartPole TensorBoard 曲线"><video src="../assets/week4/cartpole_tb.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="cartpole_video"><img src="../assets/week4/cartpole_video.png" alt="CartPole 回放视频"><video src="../assets/week4/cartpole_video.mp4" controls></video></figure>
+
+      <p class="app-desc" style="margin-top:18px"><b>Pendulum</b></p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 训练命令
+uv run scripts/train.py --env pendulum --rllib skrl --seed 0
+
+# 回放命令
+uv run scripts/play.py --env pendulum --rllib skrl --policy runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt</pre>
+      </div>
+      <figure class="shot missing" data-file="pendulum_log"><img src="../assets/week4/pendulum_log.png" alt="Pendulum 训练结束日志"><video src="../assets/week4/pendulum_log.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label pending">训练与回放证据 · 日志 / 曲线 / 视频 / 模型文件路径</span>
+        <textarea class="slim" placeholder="Pendulum 模型文件路径，例如 runs/pendulum/2026xxxx_xxxxxx/checkpoints/best_agent.pt">runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt（第四周 A 组默认奖励模型）</textarea>
+      </div>
+      <figure class="shot missing" data-file="pendulum_tb"><img src="../assets/week4/pendulum_tb.png" alt="Pendulum TensorBoard 曲线"><video src="../assets/week4/pendulum_tb.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="pendulum_video"><img src="../assets/week4/pendulum_video.png" alt="Pendulum 回放视频"><video src="../assets/week4/pendulum_video.mp4" controls></video></figure>
+
+      <p class="app-desc" style="margin-top:18px"><b>Acrobot</b></p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 训练命令
+uv run scripts/train.py --env acrobot --rllib skrl --seed 0
+
+# 回放命令
+uv run scripts/play.py --env acrobot --rllib skrl --policy runs/acrobot/skrl/26-11-15_19-18-24-533915_PPO/checkpoints/best_agent.pt</pre>
+      </div>
+      <figure class="shot missing" data-file="acrobot_log"><img src="../assets/week4/acrobot_log.png" alt="Acrobot 训练结束日志"><video src="../assets/week4/acrobot_log.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label pending">训练与回放证据 · 日志 / 曲线 / 视频 / 模型文件路径</span>
+        <textarea class="slim" placeholder="Acrobot 模型文件路径，例如 runs/acrobot/2026xxxx_xxxxxx/checkpoints/best_agent.pt">runs/acrobot/skrl/26-11-15_19-18-24-533915_PPO/checkpoints/best_agent.pt</textarea>
+      </div>
+      <figure class="shot missing" data-file="acrobot_tb"><img src="../assets/week4/acrobot_tb.png" alt="Acrobot TensorBoard 曲线"><video src="../assets/week4/acrobot_tb.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="acrobot_video"><img src="../assets/week4/acrobot_video.png" alt="Acrobot 回放视频"><video src="../assets/week4/acrobot_video.mp4" controls></video></figure>
+
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.2</span><span class="qtext">八要素对比表（要素｜CartPole｜Pendulum｜Acrobot｜比较与来源）</span><span class="pts">16 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <table class="ans">
+          <tr><th>要素</th><th>CartPole</th><th>Pendulum</th><th>Acrobot</th><th>比较与来源</th></tr>
+          <tr><td>① 智能体</td><td>小车 + 单杆，推力控制</td><td>单摆杆，力矩控制</td><td>双连杆（upper_arm + lower_arm），只有肘部力矩</td><td>三者都是 1 维连续动作的欠驱动摆类系统；来源：cartpole_np.py / pendulum_np.py / acrobot_np.py 的 <code>__init__</code> + 各 xml <code>&lt;actuator&gt;</code></td></tr>
+          <tr><td>② 环境</td><td>cartpole.xml：slider（车）+ hinge（杆）</td><td>pendulum.xml：单 hinge（pole），motor gear=5，ctrlrange [-1,1]</td><td>acrobot.xml：双 hinge（shoulder + elbow），仅 elbow 挂 motor gear=30，RK4 积分</td><td>共同点：均为 MuJoCo MJCF、contact=disable、energy=enable；差异：Acrobot 是唯一的多关节欠驱动模型。来源：三个 xml 的 <code>&lt;option&gt;</code> / <code>&lt;actuator&gt;</code></td></tr>
+          <tr><td>③ 观测</td><td>4 维原始值 [x, θ, ẋ, θ̇]（dof_pos 与 dof_vel 直接拼接）</td><td>3 维 [cosθ, sinθ, θ̇]（角度 sin/cos 编码）</td><td>6 维 [cosθ₁, cosθ₁₊₂, sinθ₁, sinθ₁₊₂, ω₁, ω₂]</td><td>差异：CartPole 直接输入原始角度，Pendulum / Acrobot 用 sin/cos 编码角度（避免 ±π 跳变，见 一.3）。来源：各 <code>update_state() / _get_obs()</code></td></tr>
+          <tr><td>④ 动作</td><td>1 维 Box(-3,3)，原样写入 actuator_ctrls</td><td>1 维 Box(-1,1)，clip 到 ±1 后线性映射到 actuator ctrl_limits</td><td>1 维 Box(-1,1)，clip 到 ±1 后原样写入（只作用于 elbow）</td><td>差异：Pendulum 在代码里做 clip + scale 归一化映射，其余只 clip。来源：各 <code>apply_action()</code></td></tr>
+          <tr><td>⑤ 奖励</td><td>每存活一步恒 +1</td><td>3·upright + energy_reward − 0.2·θ̇² − 0.001·ctrl² − 0.001·Δctrl²</td><td>基础 tolerance（tip 距目标 &lt; 0.2 内给分）+ 0.1·in_target + 0.3·(1−clip(dist/2)) − 0.01·max(0, |ω|−2)</td><td>差异：CartPole 是稀疏存活奖励，Pendulum / Acrobot 是密集塑形奖励。来源：各 <code>update_state()</code></td></tr>
+          <tr><td>⑥ 初始状态</td><td>直立初值 + uniform(±0.01) 噪声</td><td>角度 uniform(−π, π) 全圆随机，速度噪声默认 0（reset_noise_scale 已注释）</td><td>两关节 uniform(−π, π) 全圆随机，速度恒 0（cfg 的 reset_noise_scale=0.1 在 reset() 中未使用）</td><td>差异：CartPole 近初态小噪声，Pendulum / Acrobot 全圆随机初态。来源：各 <code>reset()</code></td></tr>
+          <tr><td>⑦ 终止条件</td><td>terminated：|θ|&gt;0.2 或 |x|&gt;0.8 或 NaN；truncated：1000 步（10 s / 0.01）</td><td>terminated：仅 NaN；truncated：400 步（10 s / 0.025）</td><td>terminated：step_count≥500（10 s / 0.02）<b>或</b> NaN —— 超时被显式并入 terminated；同时基类 _update_truncate 在同刻也置 truncated=True（两者同时为 True）</td><td>超时归属不同：CartPole / Pendulum 超时 → truncated=1、terminated=0；Acrobot 超时 → terminated=1 且 truncated 同刻=1。来源：各 update_state + np/env.py <code>_update_truncate()</code></td></tr>
+          <tr><td>⑧ 域随机化</td><td>仅初始噪声 uniform(±0.01)（cfg.reset_noise_scale）</td><td>仅初始角度随机；reset_noise_scale 被注释，速度默认无噪声</td><td>仅初始角度随机，速度恒 0；无物理参数随机化</td><td>共同点：三者都只做初始状态随机化、无质量 / 摩擦等物理参数随机化。来源：各 <code>reset()</code> + cfg.py</td></tr>
+        </table>
+      </div>
+      <p class="app-desc"><b>附件：CartPole / Pendulum / Acrobot 的观测、动作、奖励代码截图</b>（本页自包含：三任务 9 张截图按下表逐一定位）</p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：来源写法 = 文件路径 + 函数名</span>
+        <table class="ans">
+          <tr><th>任务</th><th>文件</th><th>函数</th></tr>
+          <tr><td>CartPole</td><td>motrix_envs/src/motrix_envs/basic/cartpole/cartpole_np.py</td><td>update_state() / apply_action()</td></tr>
+          <tr><td>Pendulum</td><td>motrix_envs/src/motrix_envs/basic/pendulum/pendulum_np.py</td><td>update_state() / apply_action()</td></tr>
+          <tr><td>Acrobot</td><td>motrix_envs/src/motrix_envs/basic/acrobot/acrobot_np.py</td><td>_get_obs() / apply_action() / update_state()</td></tr>
+        </table>
+      </div>
+      <p class="app-desc"><b>附件：三个任务的观测 / 动作 / 奖励代码截图（本页自足，共 9 张）</b></p>
+      <figure class="shot missing" data-file="cartpole_code_obs"><img src="../assets/week4/cartpole_code_obs.png" alt="CartPole 观测代码"><video src="../assets/week4/cartpole_code_obs.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="cartpole_code_action"><img src="../assets/week4/cartpole_code_action.png" alt="CartPole 动作代码"><video src="../assets/week4/cartpole_code_action.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="cartpole_code_reward"><img src="../assets/week4/cartpole_code_reward.png" alt="CartPole 奖励代码"><video src="../assets/week4/cartpole_code_reward.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="pendulum_code_obs"><img src="../assets/week4/pendulum_code_obs.png" alt="Pendulum 观测代码"><video src="../assets/week4/pendulum_code_obs.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="pendulum_code_action"><img src="../assets/week4/pendulum_code_action.png" alt="Pendulum 动作代码"><video src="../assets/week4/pendulum_code_action.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="pendulum_code_reward"><img src="../assets/week4/pendulum_code_reward.png" alt="Pendulum 奖励代码"><video src="../assets/week4/pendulum_code_reward.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="acrobot_code_obs"><img src="../assets/week4/acrobot_code_obs.png" alt="Acrobot 观测代码"><video src="../assets/week4/acrobot_code_obs.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="acrobot_code_action"><img src="../assets/week4/acrobot_code_action.png" alt="Acrobot 动作代码"><video src="../assets/week4/acrobot_code_action.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="acrobot_code_reward"><img src="../assets/week4/acrobot_code_reward.png" alt="Acrobot 奖励代码"><video src="../assets/week4/acrobot_code_reward.mp4" controls></video></figure>
+    </div>
+  </div>
+
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.3</span><span class="qtext">观测编码与欠驱动</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 3.1 角度从 π 跨到 −π（pendulum_np.py update_state()：obs = [cos(angle), sin(angle), ang_vel]）
+
+直接输入角度：+3.141593 → −3.141593，观测发生 2π ≈ 6.283185 的负向突变，
+神经网络把"物理上同一姿态附近"看成剧变，输入分布不连续。
+
+sin/cos 编码：sin(π)=0 → sin(−π)=0（浮点上同为 ≈1.22e−16），cos(π)=−1 → cos(−π)=−1，
+即跨越前后编码为 (cos, sin) = (−1, 0) → (−1, 0)，完全连续、无任何突变。
+
+结论：直接输入在 ±π 处不连续；sin/cos 把圆周姿态映射到单位圆，天然连续。</pre>
+      </div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 3.2 Acrobot 关节与驱动（acrobot.xml）
+
+有 2 个关节：shoulder（肩，upper_arm 根部）与 elbow（肘，lower_arm 根部）；
+动作空间是 1 维：gym.spaces.Box(-1.0, 1.0, (1,))（acrobot_np.py __init__）。
+
+&lt;actuator&gt;
+  &lt;motor name="elbow" joint="elbow" gear="30" ctrllimited="true" ctrlrange="-1 1"/&gt;
+&lt;/actuator&gt;
+
+只有 elbow（肘关节 / 下连杆）直接受驱动；shoulder（肩关节）没有任何执行器，
+只能靠下连杆的力矩通过动力学间接带动 —— 这正是"欠驱动"：2 个自由度只有 1 个执行器。</pre>
+      </div>
+      <figure class="shot missing" data-file="acrobot_actuator_xml"><img src="../assets/week4/acrobot_actuator_xml.png" alt="acrobot.xml actuator 部分"><video src="../assets/week4/acrobot_actuator_xml.mp4" controls></video></figure>
+    </div>
+  </div>
+
+</section>
+
+<!-- ==================== 二 ==================== -->
+<section>
+  <div class="sec-head"><h2>二、单摆能量奖励对照实验</h2><span class="score">40 分</span></div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.1</span><span class="qtext">能量项的代码（原代码 + B 组修改）</span><span class="pts">8 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <figure class="shot missing" data-file="pendulum_energy_code"><img src="../assets/week4/pendulum_energy_code.png" alt="能量项计算与加入总奖励的代码"><video src="../assets/week4/pendulum_energy_code.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># pendulum_np.py update_state() —— 能量项计算及加入总奖励的行（★ 标出）
+
+energy = 0.5 * ang_vel**2 + (1.0 - np.cos(angle_wrapped))   # 动能 + 势能
+energy_target = 2.0
+energy_reward = reward_utils.tolerance(
+    energy,
+    bounds=(energy_target, energy_target),   # 目标能量 2.0
+    margin=2.0,
+    value_at_margin=0.1,
+    sigmoid="gaussian",
+)
+reward = (3.0 * upright + energy_reward - vel_penalty - 0.001 * ctrl**2 - 0.001 * ctrl_delta**2).astype(np.float32)
+#                     ^^^^^^^^^^^^^^^^^^ ← 能量项加入总奖励的这一行</pre>
+      </div>
+      <p class="app-desc"><b>B 组：只把能量项的贡献改为 0</b>（改动一行，其余完全不动）</p>
+      <figure class="shot missing" data-file="pendulum_energy_modified"><img src="../assets/week4/pendulum_energy_modified.png" alt="B 组修改后的代码"><video src="../assets/week4/pendulum_energy_modified.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># pendulum_np.py update_state() —— B 组修改后的总奖励行（★ 为修改处）
+
+reward = (3.0 * upright + 0.0 * energy_reward - vel_penalty - 0.001 * ctrl**2 - 0.001 * ctrl_delta**2).astype(np.float32)
+#                          ^^^^^^^^^^^^^^^^^ ← 仅乘 0.0 把能量项贡献置零；
+#   等价写法：直接删掉 + energy_reward 项。其余奖励项、环境与训练设置保持完全一致。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.2</span><span class="qtext">对照参数表（参数｜A 组｜B 组｜来源）</span><span class="pts">8 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <table class="ans">
+          <tr><th>参数</th><th>A 组</th><th>B 组</th><th>来源</th></tr>
+          <tr><td>① MotrixLab 版本、训练后端</td><td>v0.3.0 · --rllib skrl（--train-backend torch）</td><td>同 A 组，完全一致</td><td>scripts/train.py flags + tasks/pendulum.py PendulumSkrlPpo</td></tr>
+          <tr><td>② 训练种子、并行环境数</td><td>--seed 0（显式传入保证两组一致）· --num-envs 2048（默认值）</td><td>同 A 组，完全一致</td><td>scripts/train.py _SEED / _NUM_ENVS 默认值</td></tr>
+          <tr><td>③ 训练步数、学习率</td><td>trainer.timesteps = 5000 次迭代（总环境步 ≈ 5000 × 2048 = 1024 万步）· learning_rate = 3e-4</td><td>同 A 组，完全一致</td><td>tasks/pendulum.py PendulumSkrlPpo（runner.trainer.timesteps / agent.learning_rate）</td></tr>
+          <tr><td>④ 网络结构、其他奖励系数、回合时长</td><td>policy / value MLP 均为 [64, 64]；upright 3.0、vel_penalty 0.2、ctrl² 0.001、Δctrl² 0.001（仅 energy_reward 一项置 0）；回合时长 10 s = 400 步（max_episode_seconds=10.0，ctrl_dt=0.025）</td><td>同 A 组，完全一致</td><td>tasks/pendulum.py（hiddens）+ pendulum_np.py update_state()（系数）+ pendulum/cfg.py（回合时长）</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6b7280;margin-top:8px">注：以上为 v0.3.0 代码默认值，两组训练均按此配置执行。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.3</span><span class="qtext">训练证据（A、B 各 3 项：命令 / 结束日志 / 模型路径）</span><span class="pts">6 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <p class="app-desc"><b>A 组</b></p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">uv run scripts/train.py --env pendulum --rllib skrl --seed 0     # A 组：默认奖励（energy_reward 原样参与）</pre>
+        <textarea class="slim" placeholder="A 组训练命令">uv run scripts/train.py --env pendulum --rllib skrl --seed 0</textarea>
+      </div>
+      <figure class="shot missing" data-file="expA_log"><img src="../assets/week4/expA_log.png" alt="A 组训练结束日志"><video src="../assets/week4/expA_log.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label pending">A 组模型文件路径</span>
+        <textarea class="slim" placeholder="runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt">runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt</textarea>
+      </div>
+      <p class="app-desc" style="margin-top:18px"><b>B 组</b></p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">uv run scripts/train.py --env pendulum --rllib skrl --seed 0     # B 组：energy_reward × 0.0（改 pendulum_np.py 后从头训练）</pre>
+        <textarea class="slim" placeholder="B 组实际执行的完整命令">uv run scripts/train.py --env pendulum --rllib skrl --seed 0　# B 组：改 pendulum_np.py（energy_reward × 0.0）后从头训练，命令与 A 组一致</textarea>
+      </div>
+      <figure class="shot missing" data-file="expB_log"><img src="../assets/week4/expB_log.png" alt="B 组训练结束日志"><video src="../assets/week4/expB_log.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label pending">B 组模型文件路径</span>
+        <textarea class="slim" placeholder="runs/pendulum/skrl/26-11-15_20-47-23-966698_PPO/checkpoints/best_agent.pt">runs/pendulum/skrl/26-11-15_20-47-23-966698_PPO/checkpoints/best_agent.pt</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.4</span><span class="qtext">回放记录（每组 3 回合，--seed 用 0/1/2；判据：与竖直向上夹角 ≤ 15° 视为直立）</span><span class="pts">10 分 + 提交 4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label pending">回放命令与记录表（判据：与竖直向上夹角 ≤ 15°）</span>
+        <pre class="code"># 回放命令（两组视角一致，--num-envs 1，--seed 0/1/2 各跑一次）
+python record_play.py --group A --seed 0 --policy runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt  # 离屏逐帧录制（等价于 play --num-envs 1 --seed 0）
+python record_play.py --group B --seed 0 --policy runs/pendulum/skrl/26-11-15_20-47-23-966698_PPO/checkpoints/best_agent.pt</pre>
+        <table class="ans">
+          <tr><th>组别 / 回合</th><th>初始姿态</th><th>是否曾到达直立范围</th><th>末帧是否在直立范围内</th><th>证据时间点</th></tr>
+          <tr><td>A / seed 0</td><td>偏离倒立 17.6°（近倒立）</td><td>是（0.0°，第 63 步 ≈ 1.6 s）</td><td>是（末帧 1.4°）</td><td>1.6 s；末帧 10.0 s</td></tr>
+          <tr><td>A / seed 1</td><td>偏离倒立 29.9°</td><td>是（1.4°，第 400 步）</td><td>是（末帧 1.4°）</td><td>末帧 10.0 s</td></tr>
+          <tr><td>A / seed 2</td><td>偏离倒立 23.0°</td><td>是（1.4°，第 398 步 ≈ 10.0 s）</td><td>是（末帧 1.4°）</td><td>10.0 s</td></tr>
+          <tr><td>B / seed 0</td><td>偏离倒立 17.6°（近倒立）</td><td>是（0.1°，第 40 步 ≈ 1.0 s）</td><td>是（末帧 3.0°）</td><td>1.0 s；末帧 10.0 s</td></tr>
+          <tr><td>B / seed 1</td><td>偏离倒立 29.9°</td><td>是（3.0°，第 321 步 ≈ 8.0 s）</td><td>是（末帧 3.0°）</td><td>8.0 s；末帧 10.0 s</td></tr>
+          <tr><td>B / seed 2</td><td>偏离倒立 23.0°</td><td>是（3.0°，第 352 步 ≈ 8.8 s）</td><td>是（末帧 3.0°）</td><td>8.8 s；末帧 10.0 s</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6b7280;margin-top:8px">判据：摆杆与竖直向上方向的夹角不超过 15° 视为处于直立范围；每组回放 3 个回合（--seed 0 / 1 / 2），两组视角一致。</p>
+      </div>
+      <p class="app-desc"><b>提交物（A/B 各 3 回合视频 + 两组第一回合末帧截图标角度）</b></p>
+      <p class="app-desc" style="font-size:13px;color:#6b7280">每组 3 个视频对应 seed 0 / 1 / 2（--num-envs 1），时长均 16 s（400 步 @25fps）。</p>
+      <figure class="shot missing" data-file="expA0_video"><img src="../assets/week4/expA0_video.png" alt="A 组 seed 0 回放视频"><video src="../assets/week4/expA0_video.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="expA1_video"><img src="../assets/week4/expA1_video.png" alt="A 组 seed 1 回放视频"><video src="../assets/week4/expA1_video.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="expA2_video"><img src="../assets/week4/expA2_video.png" alt="A 组 seed 2 回放视频"><video src="../assets/week4/expA2_video.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="expB0_video"><img src="../assets/week4/expB0_video.png" alt="B 组 seed 0 回放视频"><video src="../assets/week4/expB0_video.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="expB1_video"><img src="../assets/week4/expB1_video.png" alt="B 组 seed 1 回放视频"><video src="../assets/week4/expB1_video.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="expB2_video"><img src="../assets/week4/expB2_video.png" alt="B 组 seed 2 回放视频"><video src="../assets/week4/expB2_video.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="expA_last_frame"><img src="../assets/week4/expA_last_frame.png" alt="A 组末帧截图"><video src="../assets/week4/expA_last_frame.mp4" controls></video></figure>
+      <figure class="shot missing" data-file="expB_last_frame"><img src="../assets/week4/expB_last_frame.png" alt="B 组末帧截图"><video src="../assets/week4/expB_last_frame.mp4" controls></video></figure>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.5</span><span class="qtext">分析（差异 / 能量奖励的作用 / 局限 ≥ 2 点）</span><span class="pts">8 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># ① 两组在到达直立范围和末帧姿态上的差异（3 分）
+
+本次实验（两组各回放 3 回合，seed 0/1/2，--num-envs 1）：两组全部 6 个回合都
+曾进入直立范围（≤15°），且 6 个末帧全部仍在直立范围内——差异比预想小得多。
+
+细微差异：末帧姿态 A 组更贴近倒立（三个末帧 1.4°/1.4°/1.4°），B 组略偏
+（3.0°/3.0°/3.0°）；到达直立范围的时刻也不同（A: 1.6s / 末段 / 10.0s，
+B: 1.0s / 8.0s / 8.8s）。但按"是否到达 / 末帧是否直立"的二值判据，两组表现
+一致：6 / 6 全部"是"。
+（本次初始姿态恰好都落在直立附近 17.6°~29.9°，任务实际考察的是"倒立保持"
+而不是"从下垂大幅摆起"，见 ③ 局限。）</pre>
+      </div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># ② 能量奖励可能怎样影响了这些现象（3 分）
+
+本次实验中能量项的影响没有表现为"摆起成功率"的差距：两组策略都能把杆稳定
+在倒立附近（A 组末帧 1.4°，B 组 3.0°）。可能的解释：初始姿态全部落在直立
+附近（≤30°），能量塑形（鼓励系统总能量维持在目标 2.0 附近）主要在"大幅摆起
+蓄能"阶段起作用，而在"倒立保持"阶段 upright 项已给出足够强的梯度，能量项
+的贡献被 3·upright 主导，两组行为趋于一致。末帧 1.4° 与 3.0° 的细微差别
+可能只是策略微调的随机差异，不足以归因于能量项。</pre>
+      </div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># ③ 本次实验结论的局限（至少两点，2 分）
+
+1. 初始分布未覆盖摆起场景：本次 3 个 seed 的初始姿态都落在直立附近
+   （17.6°~29.9°），实验实际只考察了"倒立保持"；能量项的理论优势在"从下垂
+   大幅摆起"阶段，本次实验没有触发这一场景。
+2. 样本太少：每组只回放 3 个回合（seed 0/1/2）、单次训练，随机性大，末帧
+   1.4° 与 3.0° 的差异可能来自训练噪声而非能量项本身；没有多 seed 重复训练。
+3. 奖励不可比：两组奖励定义不同（B 组少了 energy_reward 一项），总奖励曲线
+   数值没有可比性；训练若未收敛到平台，停止时机的差异也会干扰结论。
+4. 末帧 ≠ 全程：末帧在直立范围内不能证明整个回合保持稳定；≤15° 由渲染帧 +
+   观测角度（atan2(sinθ, cosθ)）程序化判定，仍属事后判读。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 三 ==================== -->
+<section>
+  <div class="sec-head"><h2>三、双关节机械臂 dm-reacher 分析</h2><span class="score">25 分</span></div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.0</span><span class="qtext">准备：view 打开场景并标注两段连杆、两个关节、目标点</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">uv run scripts/view.py --env dm-reacher</pre>
+      </div>
+      <figure class="shot missing" data-file="reacher_view"><img src="../assets/week4/reacher_view.png" alt="dm-reacher 场景标注截图"><video src="../assets/week4/reacher_view.mp4" controls></video></figure>
+      <p class="app-desc">标注说明：第一段连杆 = arm（shoulder 关节驱动），第二段连杆 = hand（wrist 关节驱动），末端小球 = finger（红色），目标小球 = target（goal，每回合随机摆放）。</p>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.1</span><span class="qtext">八要素表（选做，单独评价 16 分，不计入总分；要素｜答案｜来源）</span><span class="pts">选做 16 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <table class="ans">
+          <tr><th>要素</th><th>答案</th><th>来源</th></tr>
+          <tr><td>① 智能体</td><td>平面二连杆机械臂：arm（大臂）+ hand（小臂）+ finger（末端小球），2 个电机分别驱动 shoulder 与 wrist（motor gear=0.05，ctrlrange [-1,1]）</td><td>reacher.xml <code>&lt;actuator&gt;</code> / <code>&lt;worldbody&gt;</code></td></tr>
+          <tr><td>② 环境</td><td>水平面工作台：地面 plane + 二连杆 + target 小球体（由 target_x / target_y 两个 slide 关节拖动摆放）</td><td>reacher.xml</td></tr>
+          <tr><td>③ 观测</td><td><b>10 维</b>（以代码实际拼接为准）：[shoulder 角, wrist 角, target_x, target_y, Δx(目标−末端), Δy, shoulder 角速度, wrist 角速度, target_x 速度, target_y 速度]。num_obs = num_dof_pos(4) + 2 + num_dof_vel(4) = 10。与部分官方文档写 6 维不一致的原因：reacher.xml 里 target 的 slide 关节 target_x / target_y 也计入模型 dof，data.dof_pos / dof_vel 把它们一并拼进了观测</td><td>reacher_np.py <code>_init_obs_space()</code> / <code>_get_obs()</code> + reacher.xml <code>&lt;joint name="target_x/target_y" type="slide"&gt;</code></td></tr>
+          <tr><td>④ 动作</td><td>2 维 Box（low/high = actuator_ctrl_limits = [-1,1]），原样写入 actuator_ctrls：分量 0 → shoulder 电机，分量 1 → wrist 电机</td><td>reacher_np.py <code>_init_action_space()</code> / <code>apply_action()</code></td></tr>
+          <tr><td>⑤ 奖励</td><td>tolerance(dist, bounds=(0, 0.02), margin=0.02, linear)：dist ≤ target_size=0.02 m 时 r=1；dist 从 0.02 → 0.04（target_size+margin）线性降至 0；dist ≥ 0.04 为 0；观测含 NaN 时 r 置 0</td><td>reacher_np.py <code>update_state()</code> + reacher/cfg.py（target_size）</td></tr>
+          <tr><td>⑥ 初始状态</td><td>shoulder、wrist 角速度 0、角度 uniform(−π, π)；target_x uniform(−0.15, 0.15)，target_y = uniform(0.15, 0.15) → <b>实际恒为 0.15（y 方向笔误，不随机）</b></td><td>reacher_np.py <code>reset()</code></td></tr>
+          <tr><td>⑦ 终止条件</td><td>terminated：仅观测含 NaN；truncated：240 步（max_episode_seconds=6 s / ctrl_dt=0.025）</td><td>reacher_np.py <code>update_state()</code> + np/env.py <code>_update_truncate()</code> + reacher/cfg.py</td></tr>
+          <tr><td>⑧ 域随机化</td><td>目标点每回合重采样：x ∈ uniform(−0.15, 0.15)（实际变化范围宽 0.3 m）；y = uniform(0.15, 0.15) → 实际恒 0.15、无变化（代码笔误）；无物理参数随机化</td><td>reacher_np.py <code>reset()</code>（target_x / target_y 两行）</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.2</span><span class="qtext">关键代码（观测构造 / 动作应用 / 奖励计算，各 2 分截图 + 3 分解释）</span><span class="pts">15 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <p class="app-desc"><b>2.1 观测构造</b>（reacher_np.py <code>_get_obs()</code>）</p>
+      <figure class="shot missing" data-file="reacher_code_obs"><img src="../assets/week4/reacher_code_obs.png" alt="观测构造代码"><video src="../assets/week4/reacher_code_obs.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">def _get_obs(self, data):
+    qpos = data.dof_pos
+    qvel = data.dof_vel
+    finger_xy = self._finger.get_pose(data)[:, :2]
+    to_target = self._target_xyz[:, :2] - finger_xy   # ← 目标信息入口
+    return np.concatenate([qpos, to_target, qvel], axis=-1)
+
+解释：目标位置在 reset() 时被采样并存入 self._target_xyz；观测里目标信息以两条
+途径进入——① to_target：目标减末端 finger 的 2 维相对向量（策略据此知道要往哪
+伸）；② qpos 本身：因为 target_x / target_y 也是模型的 dof，其关节位置（即目标
+绝对坐标）被直接拼进观测，另外 qvel 里还有这两个 slide 关节的速度。</pre>
+      </div>
+      <p class="app-desc" style="margin-top:14px"><b>2.2 动作应用</b>（reacher_np.py <code>apply_action()</code>）</p>
+      <figure class="shot missing" data-file="reacher_code_action"><img src="../assets/week4/reacher_code_action.png" alt="动作应用代码"><video src="../assets/week4/reacher_code_action.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">def apply_action(self, actions, state):
+    state.data.actuator_ctrls = actions
+    return state
+
+解释：2 维动作按 reacher.xml &lt;actuator&gt; 的声明顺序直接写入两个电机——
+分量 0 控制 shoulder（肩关节，带动大臂），分量 1 控制 wrist（腕关节，带动小臂）；
+motor gear=0.05，实际力矩 = ctrl × 0.05。</pre>
+      </div>
+      <p class="app-desc" style="margin-top:14px"><b>2.3 奖励计算</b>（reacher_np.py <code>update_state()</code>）</p>
+      <figure class="shot missing" data-file="reacher_code_reward"><img src="../assets/week4/reacher_code_reward.png" alt="奖励计算代码"><video src="../assets/week4/reacher_code_reward.mp4" controls></video></figure>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">finger_xy = self._finger.get_pose(data)[:, :2]
+dist = np.linalg.norm(self._target_xyz[:, :2] - finger_xy, axis=-1)
+rwd = reward.tolerance(dist, bounds=(0.0, self._target_size), margin=self._target_size,
+                       value_at_margin=0.0, sigmoid="linear")
+
+解释：末端与目标的欧氏距离 dist 越小奖励越高——dist ≤ target_size=0.02 m 时
+r = 1（奖励为 1 的距离区间是 [0, 0.02 m]）；dist 在 0.02 → 0.04 m（target_size +
+margin）之间线性下降；dist ≥ 0.04 m 时奖励降为 0（value_at_margin=0 且 margin=
+target_size=0.02）；观测含 NaN 时 rwd 强制置 0。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.3</span><span class="qtext">思考题：观测不含任何目标信息，策略还能可靠到达目标吗？</span><span class="pts">10 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 判断（2 分）：不能可靠到达。
+
+# 原因（4 分）：目标点每个回合都随机变化，而策略是"观测 → 动作"的静态映射。
+# 若观测中不含任何目标信息，则同一套关节状态永远得到同一套动作——策略无法
+# 针对不同的目标位置调整行为，最多学到一个"伸向固定 / 平均位置"的固定姿势。
+# 当目标真随机分布时，策略对多数回合必然指错方向，成功率受限于目标分布与
+# 该固定姿势的重合度；只有当目标分布退化成单点时（恰如本仓库：y 恒 0.15，
+# 若 x 也不再随机），一个固定策略才可能"碰巧"可用——但这依赖分布塌缩，
+# 不是"可靠到达"。
+
+# 代码依据（4 分）：逐一检查 reacher_np.py _get_obs() 拼接的 10 个分量：
+#   [qpos(4), to_target(2), qvel(4)]
+#  需要去掉的目标相关分量：
+#   ① qpos 的第 3、4 维 —— target_x / target_y 两个 slide 关节的位置，
+#      这就是目标点的绝对坐标（reacher.xml 中 target body 挂了这两个 slide 关节，
+#      所以它们混进了 dof_pos）；
+#   ② to_target 的 2 维 —— self._target_xyz - finger_xy，目标减末端的相对向量；
+#   ③ qvel 的第 3、4 维 —— target_x / target_y 的速度，其非零值只能来自目标
+#      位置的变化，同样泄漏目标信息；
+#  其余保留：qpos[0:2]（shoulder、wrist）+ qvel[0:2]，得到 4 维观测，
+#  此时观测完全不含目标信息，策略输入与目标无关 —— 与"不能可靠到达"的判断互证。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 答题卡总览 -->
+<section class="sheet collapsed" id="answerSheet">
+  <div class="sheet-toggle" id="sheetToggle" aria-expanded="false">📋 答题卡总览（点击展开）</div>
+  <div class="sheet-body">
+    <p class="sheet-note">答案与上文各题内容一致。</p>
+    <table class="ref">
+      <tr><th>题号</th><th>题型</th><th>内容</th></tr>
+      <tr><td>一.1</td><td>实操（3 任务 × 5 项）</td><td>训练 / 回放命令 · 日志 · TensorBoard · 回放视频 · 模型路径</td></tr>
+      <tr><td>一.2</td><td>应用 · 八要素对比表</td><td>5 列 8 行，含超时 terminated / truncated 对比与代码来源</td></tr>
+      <tr><td>一.3</td><td>应用 · 编码与欠驱动</td><td>±π 两种编码的具体数值 · Acrobot 关节与单执行器</td></tr>
+      <tr><td>二.1</td><td>应用 · 能量项代码</td><td>能量项计算 / 加入总奖励的行 / B 组修改行</td></tr>
+      <tr><td>二.2</td><td>应用 · 对照参数表</td><td>版本 · 后端 · 种子 · 步数 · 学习率 · 网络结构 · 回合时长</td></tr>
+      <tr><td>二.3</td><td>实操 · 训练证据</td><td>A / B 组训练命令 · 结束日志 · 模型文件路径</td></tr>
+      <tr><td>二.4</td><td>实操 · 回放记录</td><td>6 回合记录表（seed 0 / 1 / 2）· 回放视频 · 末帧角度标注</td></tr>
+      <tr><td>二.5</td><td>应用 · 分析</td><td>两组差异 · 能量奖励的影响 · 实验局限</td></tr>
+      <tr><td>三.0</td><td>实操 · 场景标注</td><td>view 命令 · 连杆 / 关节 / 目标点标注截图</td></tr>
+      <tr><td>三.1</td><td>应用（选做）· 八要素表</td><td>观测 10 维拆解 · 域随机化采样范围 · 代码来源</td></tr>
+      <tr><td>三.2</td><td>应用 · 关键代码三段</td><td>观测构造 / 动作应用 / 奖励计算解释与距离区间</td></tr>
+      <tr><td>三.3</td><td>应用 · 思考题</td><td>判断 · 原因 · 逐分量代码依据</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer style="text-align:center;color:#9ca3af;font-size:12.5px;margin-top:8px">
+  MotrixLab 第五期实训营 · 第四周作业 · 代码版本 v0.3.0
+</footer>
+
+</div>
+<script>
+(function () {
+  var titles = document.querySelectorAll('.q-title');
+  titles.forEach(function (t) {
+    var toggle = function () {
+      var card = t.closest('.q-card');
+      var collapsed = card.classList.toggle('collapsed');
+      t.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      syncBtn();
+    };
+    t.addEventListener('click', toggle);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  var btn = document.getElementById('toggleAll');
+  var cards = function () { return Array.prototype.slice.call(document.querySelectorAll('.q-card')); };
+  var syncBtn = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    btn.textContent = open ? '折叠全部' : '展开全部';
+  };
+  var toggleAll = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    cards().forEach(function (c) {
+      c.classList.toggle('collapsed', open);
+      var t = c.querySelector('.q-title');
+      if (t) t.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    syncBtn();
+  };
+  btn.addEventListener('click', toggleAll);
+  btn.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAll(); }
+  });
+
+  // 截图/视频占位探测：png 或 mp4 任一存在即显示，都没有则保持占位态
+  document.querySelectorAll('figure.shot').forEach(function (fig) {
+    var base = fig.getAttribute('data-file');
+    var img = fig.querySelector('img');
+    var video = fig.querySelector('video');
+    function settle() {
+      var okImg = img && img.complete && img.naturalWidth > 0;
+      var okVid = video && video.readyState >= 2;
+      if (okImg || okVid) {
+        fig.classList.remove('missing');
+        if (img) img.style.display = okImg ? '' : 'none';
+        if (video) video.style.display = okVid ? '' : 'none';
+      } else {
+        fig.classList.add('missing');
+        if (img) img.style.display = 'none';
+        if (video) video.style.display = 'none';
+      }
+    }
+    if (img) { img.addEventListener('load', settle); img.addEventListener('error', settle); }
+    if (video) { video.addEventListener('loadeddata', settle); video.addEventListener('error', settle); }
+    settle();
+  });
+
+  // 每题复制按钮：复制题干 + 回答内容
+  function buildCopyText(card) {
+    var title = card.querySelector('.q-title');
+    var qno = title.querySelector('.qno');
+    var qtext = title.querySelector('.qtext');
+    var lines = [];
+    var no = qno ? qno.textContent.trim() : '';
+    var q = qtext ? qtext.textContent.replace(/\s+/g, ' ').trim() : '';
+    lines.push(no ? no + ' ' + q : q);
+    var body = card.querySelector('.q-body');
+    if (body) {
+      body.querySelectorAll('.app-desc').forEach(function (el) {
+        lines.push(el.textContent.replace(/\s+/g, ' ').trim());
+      });
+    }
+    var todos = card.querySelectorAll('.todo');
+    todos.forEach(function (todo) {
+      lines.push('回答内容：');
+      todo.querySelectorAll('pre.code, table.ans tr').forEach(function (el) {
+        if (el.tagName === 'TR') {
+          var cells = el.querySelectorAll('th, td');
+          var row = [];
+          cells.forEach(function (c) { row.push(c.textContent.replace(/\s+/g, ' ').trim()); });
+          lines.push(row.join(' | '));
+        } else {
+          lines.push(el.textContent.trimEnd());
+        }
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll('.q-copy').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();  // 不触发题目折叠
+      var card = btn.closest('.q-card');
+      var text = buildCopyText(card);
+      var done = function () {
+        btn.classList.add('copied');
+        btn.title = '已复制';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.title = '复制题目';
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  // 底部答题卡总览折叠
+  var sheet = document.getElementById('answerSheet');
+  var sheetToggle = document.getElementById('sheetToggle');
+  sheetToggle.addEventListener('click', function () {
+    var open = sheet.classList.toggle('open');
+    sheet.classList.toggle('collapsed', !open);
+    sheetToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 图片大图查看（lightbox）
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = '<img alt="大图预览"><span class="lb-close" title="关闭">×</span>';
+  document.body.appendChild(lightbox);
+  var lbImg = lightbox.querySelector('img');
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lbImg.src = '';
+  }
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      if (!img.complete || img.naturalWidth === 0) return;
+      lbImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "A0": {
+    "group": "A",
+    "seed": 0,
+    "policy": "runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt",
+    "steps": 400,
+    "init_dev_deg": 17.6,
+    "min_dev_deg": 0.0,
+    "final_dev_deg": 1.4,
+    "ever_upright_le15": true,
+    "final_upright_le15": true,
+    "min_dev_step": 63,
+    "frames": 401
+  },
+  "A1": {
+    "group": "A",
+    "seed": 1,
+    "policy": "runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt",
+    "steps": 400,
+    "init_dev_deg": 29.9,
+    "min_dev_deg": 1.4,
+    "final_dev_deg": 1.4,
+    "ever_upright_le15": true,
+    "final_upright_le15": true,
+    "min_dev_step": 400,
+    "frames": 401
+  },
+  "A2": {
+    "group": "A",
+    "seed": 2,
+    "policy": "runs/pendulum/skrl/26-11-15_19-14-09-971834_PPO/checkpoints/best_agent.pt",
+    "steps": 400,
+    "init_dev_deg": 23.0,
+    "min_dev_deg": 1.4,
+    "final_dev_deg": 1.4,
+    "ever_upright_le15": true,
+    "final_upright_le15": true,
+    "min_dev_step": 398,
+    "frames": 401
+  },
+  "B0": {
+    "group": "B",
+    "seed": 0,
+    "policy": "runs/pendulum/skrl/26-11-15_20-47-23-966698_PPO/checkpoints/best_agent.pt",
+    "steps": 400,
+    "init_dev_deg": 17.6,
+    "min_dev_deg": 0.1,
+    "final_dev_deg": 3.0,
+    "ever_upright_le15": true,
+    "final_upright_le15": true,
+    "min_dev_step": 40,
+    "frames": 401
+  },
+  "B1": {
+    "group": "B",
+    "seed": 1,
+    "policy": "runs/pendulum/skrl/26-11-15_20-47-23-966698_PPO/checkpoints/best_agent.pt",
+    "steps": 400,
+    "init_dev_deg": 29.9,
+    "min_dev_deg": 3.0,
+    "final_dev_deg": 3.0,
+    "ever_upright_le15": true,
+    "final_upright_le15": true,
+    "min_dev_step": 321,
+    "frames": 401
+  },
+  "B2": {
+    "group": "B",
+    "seed": 2,
+    "policy": "runs/pendulum/skrl/26-11-15_20-47-23-966698_PPO/checkpoints/best_agent.pt",
+    "steps": 400,
+    "init_dev_deg": 23.0,
+    "min_dev_deg": 3.0,
+    "final_dev_deg": 3.0,
+    "ever_upright_le15": true,
+    "final_upright_le15": true,
+    "min_dev_step": 352,
+    "frames": 401
+  }
+}
