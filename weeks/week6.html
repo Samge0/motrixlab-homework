@@ -338,7 +338,7 @@
 
 <header class="card">
   <h1>📚 MotrixLab 第五期课后作业 · 第六周（第 11 讲）</h1>
-  <p class="sub">Go1 爬坡与平台停稳 · 代码版本以 <b>MotrixLab v0.4.0b1</b> 为准 · <a href="https://ucnj8k63v5wn.feishu.cn/wiki/FKDnwUhduiybGakdoYSclvfrn1e" target="_blank">飞书作业原文 ↗</a></p>
+  <p class="sub">Go1 爬坡与平台停稳 · 代码版本以 <b>MotrixLab v0.4.0b1</b> 为准 · <a href="https://my.feishu.cn/wiki/Ftz5wb3JFi19C1kTCSqcwoxan3Z?create_from=copy_within_wiki&renamingWikiNode=false" target="_blank">飞书作业原文 ↗</a></p>
   <div class="chips">
     <span class="chip">满分 100 分</span>
     <span class="chip blue">Go1 · go1-slope-platform · v0.4.0b1 · RSL-RL PPO</span>
@@ -462,10 +462,10 @@
       <p class="app-desc">使用课程提供的 <code>go1-slope-platform</code> 任务（任务代码、配置、注册和 Go1 资产已按教案放入 MotrixLab 仓库）。提交内容：实际训练命令；能看到 PPO 更新已执行、训练正常结束的终端截图；本次运行目录路径与能看到 <code>checkpoints/latest.pt</code> 的目录截图。</p>
       <div class="todo">
         <span class="todo-label pending">训练命令 · 是否正常结束 · 运行目录 · checkpoint 完整路径</span>
-        <textarea class="slim" placeholder="填写实际执行的训练命令">.venv\Scripts\python.exe -X utf8 scripts/train.py task=go1-slope-platform/rslrl.ppo num_envs=128 seed=42 algo.max_iterations=500 checkpoint.interval=50 logging.backend=tensorboard render=false play=false</textarea>
-        <textarea class="slim" placeholder="训练是否正常结束">正常结束：500/500 轮 PPO 更新全部执行，终端输出 Training completed，模型按 checkpoint.interval=50 逐次保存。</textarea>
-        <textarea class="slim" placeholder="本次运行目录，例如 runs/go1-slope-platform/rslrl/torch/ppo/运行时间戳">runs\go1-slope-platform\rslrl\torch\ppo\26-11-23_00-33-40-067640</textarea>
-        <textarea class="slim" placeholder="checkpoint 完整路径，例如 runs/go1-slope-platform/rslrl/torch/ppo/运行时间戳/checkpoints/latest.pt">runs\go1-slope-platform\rslrl\torch\ppo\26-11-23_00-33-40-067640\checkpoints\latest.pt</textarea>
+        <textarea class="slim" placeholder="填写实际执行的训练命令">.venv\Scripts\python.exe -X utf8 scripts/train.py task=go1-slope-platform/rslrl.ppo num_envs=128 seed=42 algo.max_iterations=1000 checkpoint.interval=50 logging.backend=tensorboard render=false play=false</textarea>
+        <textarea class="slim" placeholder="训练是否正常结束">正常跑完，1000 轮全部执行完，最后打印 Training completed。</textarea>
+        <textarea class="slim" placeholder="本次运行目录，例如 runs/go1-slope-platform/rslrl/torch/ppo/运行时间戳">runs\go1-slope-platform\rslrl\torch\ppo\26-11-29_12-13-36-911987</textarea>
+        <textarea class="slim" placeholder="checkpoint 完整路径，例如 runs/go1-slope-platform/rslrl/torch/ppo/运行时间戳/checkpoints/latest.pt">runs\go1-slope-platform\rslrl\torch\ppo\26-11-29_12-13-36-911987\checkpoints\latest.pt</textarea>
       </div>
       <figure class="shot missing" data-file="train_log"><img src="../assets/week6/train_log.png" alt="PPO 更新已执行、训练正常结束的终端截图"><video src="../assets/week6/train_log.mp4" controls></video></figure>
       <figure class="shot missing" data-file="run_dir"><img src="../assets/week6/run_dir.png" alt="本次运行目录及文件截图（含 checkpoints/latest.pt）"><video src="../assets/week6/run_dir.mp4" controls></video></figure>
@@ -479,9 +479,9 @@
       <div class="todo">
         <span class="todo-label pending">启动命令 · 选中运行时间戳 · 曲线名称 · 我的观察</span>
         <textarea class="slim" placeholder="填写 TensorBoard 启动命令">.venv\Scripts\python.exe -m tensorboard.main --logdir runs/go1-slope-platform --port 6407 --host 127.0.0.1</textarea>
-        <textarea class="slim" placeholder="填写选中的运行记录／时间戳">rslrl/torch/ppo/26-11-23_00-33-40-067640（num_envs=128，seed=42）</textarea>
+        <textarea class="slim" placeholder="填写选中的运行记录／时间戳">rslrl/torch/ppo/26-11-29_12-13-36-911987（num_envs=128）</textarea>
         <textarea class="slim" placeholder="填写的曲线名称，例如 Train/mean_reward">Loss/value</textarea>
-        <textarea placeholder="我的观察（1～2 句话）">前 50 轮价值损失在 0.003～0.02 之间缓慢抬升；之后随着回报规模增大（500 轮时 Train/mean_reward 已从约 -0.11 涨到 89.75），Loss/value 在 0.03～0.12 区间大幅波动并整体上移——损失随回报规模变大而上移属正常现象，单看这条曲线暂时不能判断是否收敛，需结合奖励曲线和回放表现一起看。</textarea>
+        <textarea placeholder="我的观察（1～2 句话）">前 50 轮 loss 很小，之后一下子飙到 0.14 左右，再后面就在 0.02～0.14 之间来回晃，到 1000 轮时回到 0.02 附近。光看这条线看不出收敛，loss 变大主要是因为 reward 本身变大了很多（从 -0.11 涨到 139），得结合 reward 曲线和回放一起看。</textarea>
       </div>
       <figure class="shot missing" data-file="tb_page"><img src="../assets/week6/tb_page.png" alt="TensorBoard 启动命令或页面证据"><video src="../assets/week6/tb_page.mp4" controls></video></figure>
       <figure class="shot missing" data-file="tb_curve"><img src="../assets/week6/tb_curve.png" alt="本次运行的一条曲线截图"><video src="../assets/week6/tb_curve.mp4" controls></video></figure>
@@ -494,9 +494,9 @@
       <p class="app-desc">提交内容：实际回放命令和 checkpoint 路径；成功加载并进入仿真的截图或视频；用 1～2 句话描述实际行为（是否开始上坡、是否减速或停稳，任选两个现象说明）。</p>
       <div class="todo">
         <span class="todo-label pending">回放命令 · checkpoint 路径 · 观察到的两个现象</span>
-        <textarea class="slim" placeholder="填写实际执行的回放命令">.venv\Scripts\python.exe -X utf8 scripts/play.py env=go1-slope-platform num_envs=1 seed=42 policy=runs\go1-slope-platform\rslrl\torch\ppo\26-11-23_00-33-40-067640\checkpoints\latest.pt record_video=true record_seconds=30 record_width=1280 record_height=720</textarea>
-        <textarea class="slim" placeholder="实际使用的 checkpoint 路径">runs\go1-slope-platform\rslrl\torch\ppo\26-11-23_00-33-40-067640\checkpoints\latest.pt</textarea>
-        <textarea placeholder="观察到的两个现象（1～2 句话，未完成或无法确认可照实填写）">现象一（上坡与到达）：机器人出生后以 0.5 m/s 指令出发，2～4 s 之间爬上坡道（脚下地面高度 0→0.5 m，机身 Z 从 0.28 m 升到约 0.78 m），约 5.5 s 进入 0.25 m 停止区，前后、左右和转弯速度指令全部清零；现象二（停稳情况）：此后机身一直在目标附近 0.1 m 左右小范围挪动，站稳计时最长累计到约 1.1 s 就被打破清零，30 s 回合内未达到"连续站稳 3 秒"的成功判定（与训练日志 task/success=0.0000 一致）。</textarea>
+        <textarea class="slim" placeholder="填写实际执行的回放命令">.venv\Scripts\python.exe -X utf8 scripts/play.py env=go1-slope-platform num_envs=1 seed=42 policy=runs\go1-slope-platform\rslrl\torch\ppo\26-11-29_12-13-36-911987\checkpoints\latest.pt record_video=true record_seconds=30 record_width=1280 record_height=720</textarea>
+        <textarea class="slim" placeholder="实际使用的 checkpoint 路径">runs\go1-slope-platform\rslrl\torch\ppo\26-11-29_12-13-36-911987\checkpoints\latest.pt</textarea>
+        <textarea placeholder="观察到的两个现象（1～2 句话，未完成或无法确认可照实填写）">机器人从平地出发，2～4 秒就上了坡道走到平台，5 秒多到目标附近速度指令清零停下来，这是第一个现象。第二个是站不稳：站稳计时最多撑到 1.28 秒就被打断，在目标附近磨了 6 秒后摔倒了（fallen=1），回合重置后又重新爬了一次，30 秒里没出现连续站稳 3 秒。</textarea>
       </div>
       <figure class="shot missing" data-file="play_screen"><img src="../assets/week6/play_screen.png" alt="成功加载并进入仿真的回放画面"><video src="../assets/week6/play_screen.mp4" controls></video></figure>
     </div>
@@ -516,20 +516,16 @@
         <span class="todo-label pending">cfg 与 env 代码截图定位表</span>
         <table class="ans">
           <tr><th>截图项</th><th>文件路径（相对仓库根）</th><th>位置</th><th>关键行号</th><th>截图要点</th></tr>
-          <tr><td>参数定义（配置值）</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_platform/cfg.py</td><td><code>PlatformTaskCfg</code>（属于 <code>Go1SlopePlatformEnvCfg.platform_task</code>）</td><td class="src">29</td><td><code>max_speed: float = 0.5</code> 整行标出——平面速度指令的上限配置值，与相邻的 <code>position_gain=0.8</code>、<code>max_yaw_rate=0.6</code> 同组</td></tr>
-          <tr><td>配置挂载位置</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_platform/cfg.py</td><td><code>Go1SlopePlatformEnvCfg</code>（<code>@registry.envcfg("go1-slope-platform")</code>）</td><td class="src">88</td><td><code>platform_task: PlatformTaskCfg = PlatformTaskCfg()</code>——环境主配置里挂载任务参数对象</td></tr>
-          <tr><td>env 读取位置</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_platform/env.py</td><td><code>Go1SlopePlatformTask._update_goal_commands()</code></td><td class="src">111–121</td><td>第 112 行读取 <code>self.cfg.platform_task</code>；第 115 行 <code>velocity *= np.minimum(1.0, task.max_speed / np.maximum(speed, 1e-6))[:, None]</code>——用 <code>max_speed</code> 对平移指令按比例限速；第 118–119 行进入 <code>stop_radius</code> 后指令清零</td></tr>
+          <tr><td>参数定义（配置值）</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_platform/cfg.py</td><td><code>PlatformTaskCfg</code>（挂在 <code>Go1SlopePlatformEnvCfg.platform_task</code> 下）</td><td class="src">29</td><td><code>max_speed: float = 0.5</code>，平面速度指令的上限</td></tr>
+          <tr><td>配置挂载位置</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_platform/cfg.py</td><td><code>Go1SlopePlatformEnvCfg</code>（<code>@registry.envcfg("go1-slope-platform")</code>）</td><td class="src">88</td><td><code>platform_task: PlatformTaskCfg = PlatformTaskCfg()</code>，任务参数挂在这里</td></tr>
+          <tr><td>env 读取位置</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_platform/env.py</td><td><code>Go1SlopePlatformTask._update_goal_commands()</code></td><td class="src">111–119</td><td>112 行读 <code>self.cfg.platform_task</code>；115 行 <code>velocity *= np.minimum(1.0, task.max_speed / np.maximum(speed, 1e-6))</code> 按比例限速；118–119 行进 <code>stop_radius</code> 后指令清零</td></tr>
         </table>
       </div>
       <div class="todo">
         <span class="todo-label answer">回答内容：</span>
-        <pre class="code"># 修改前的预测（1～2 句话）
-
-max_speed 从 0.5 改为 0.25 后，只有当目标方向上的期望速度 |v_raw| 超过上限时才会被压低：
-远离目标（|v_raw| &gt; 0.25）时，速度指令的模长最多降到 0.25 m/s，约为原来的一半；
-接近目标（|v_raw| ≤ 0.25 且未进入停止区）时指令保持不变。
-机器人实际速度不一定按相同比例变化——指令只是策略的期望输入，实际运动由策略输出的关节动作、
-物理动力学和地面接触共同决定，而且策略是按 0.5 的指令分布训练出来的。</pre>
+        <pre class="code">远离目标时，期望速度指令会被压到 0.25 m/s，差不多是原来的一半；
+离目标近的时候指令本来就不到 0.25，不会变。
+机器人实际速度不一定跟着减半，指令只是给策略的参考，最后怎么走还是看策略输出的动作和物理结果。</pre>
       </div>
     </div>
   </div>
@@ -539,28 +535,20 @@ max_speed 从 0.5 改为 0.25 后，只有当目标方向上的期望速度 |v_r
     <div class="q-body">
       <div class="todo">
         <span class="todo-label answer">回答内容：</span>
-        <pre class="code"># 计算过程（v_raw = 目标相对位置 × position_gain；|v_raw| 超上限才按比例缩小）
+        <pre class="code">[2.0, 0.0]: v_raw = [2.0×0.8, 0] = [1.6, 0]，|v_raw| = 1.6
+    A 组：1.6 > 0.5，按比例缩到 0.5  → [0.5, 0, 0]
+    B 组：1.6 > 0.25，按比例缩到 0.25 → [0.25, 0, 0]
 
-输入 [2.0, 0.0]：v_raw = [2.0×0.8, 0] = [1.6, 0]，|v_raw| = 1.6
-    A 组：min(1, 0.5/1.6)  = 0.3125  → 指令 [1.6×0.3125,  0, 0] = [0.5,   0, 0]
-    B 组：min(1, 0.25/1.6) = 0.15625 → 指令 [1.6×0.15625, 0, 0] = [0.25,  0, 0]
-    距离 2.0 m &gt; stop_radius，不触发清零；两组都被限速。
-
-输入 [0.3, 0.0]：v_raw = [0.3×0.8, 0] = [0.24, 0]，|v_raw| = 0.24
-    A 组：min(1, 0.5/0.24)  = 1 → 指令 [0.24, 0, 0]
-    B 组：min(1, 0.25/0.24) = 1 → 指令 [0.24, 0, 0]
-    距离 0.3 m &gt; stop_radius=0.25，不触发清零；|v_raw|=0.24 低于两组上限，两组指令完全相同。</pre>
+[0.3, 0.0]: v_raw = [0.3×0.8, 0] = [0.24, 0]，|v_raw| = 0.24
+    A 组、B 组：0.24 都没超过上限，指令不变 → [0.24, 0, 0]
+    （0.3 m 也还没进 0.25 m 停止区，不会清零）</pre>
         <table class="ans">
           <tr><th>目标相对位置（m）</th><th>原始平移速度 <code>v_raw</code>（m/s）</th><th>A 组最终指令 <code>[vx, vy, yaw_rate]</code></th><th>B 组最终指令 <code>[vx, vy, yaw_rate]</code></th></tr>
-          <tr><td><code>[2.0, 0.0]</code></td><td><code>[1.6, 0]</code>，模长 1.6</td><td><code>[0.5, 0, 0]</code></td><td><code>[0.25, 0, 0]</code></td></tr>
-          <tr><td><code>[0.3, 0.0]</code></td><td><code>[0.24, 0]</code>，模长 0.24</td><td><code>[0.24, 0, 0]</code></td><td><code>[0.24, 0, 0]</code>（与 A 组相同）</td></tr>
+          <tr><td><code>[2.0, 0.0]</code></td><td><code>[1.6, 0]</code></td><td><code>[0.5, 0, 0]</code></td><td><code>[0.25, 0, 0]</code></td></tr>
+          <tr><td><code>[0.3, 0.0]</code></td><td><code>[0.24, 0]</code></td><td><code>[0.24, 0, 0]</code></td><td><code>[0.24, 0, 0]</code>（和 A 组一样）</td></tr>
         </table>
-        <pre class="code"># 哪种输入触发最大速度限制，为什么
-
-[2.0, 0.0] 触发：|v_raw| = 1.6 m/s 同时超过 A 组上限 0.5 和 B 组上限 0.25，
-两组都被按比例缩到各自上限（限速保留方向，只缩模长）。
-[0.3, 0.0] 不触发：|v_raw| = 0.24 m/s 低于 0.25 和 0.5，指令原样保留；
-且 0.3 m 的距离也未进入 0.25 m 停止半径，所以 A、B 两列指令完全一致。</pre>
+        <pre class="code">只有 [2.0, 0.0] 会触发限速：算出来 1.6 m/s 远超 0.5 和 0.25，两组都被压到各自的上限。
+[0.3, 0.0] 算出来只有 0.24，比两组上限都小，不限速，所以两组指令完全相同。</pre>
       </div>
     </div>
   </div>
@@ -568,18 +556,18 @@ max_speed 从 0.5 改为 0.25 后，只有当目标方向上的期望速度 |v_r
   <div class="q-card">
     <div class="q-title"><span class="qno">三.3</span><span class="qtext">（c）同一模型做 A/B 回放，确认参数真的生效（同一 checkpoint · seed=42 · num_envs=1）</span><span class="pts">12 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
     <div class="q-body">
-      <p class="app-desc">运行顺序：① A 组保持 <code>cfg.py</code> 中 <code>max_speed: float = 0.5</code> 启动回放，保存终端参数打印和回放画面；② 结束 A 组进程，仅将同一配置字段改为 <code>max_speed: float = 0.25</code>；③ B 组用完全相同的 checkpoint 和命令重新启动，保存参数打印和画面。两组都从头启动新的 <code>play.py</code> 进程。</p>
+      <p class="app-desc">A 组保持 cfg.py 里的 <code>max_speed: float = 0.5</code> 直接回放；然后只把这一行改成 <code>0.25</code>，用同一个 checkpoint、同样的参数再跑一遍作为 B 组。</p>
       <div class="todo">
-        <span class="todo-label pending">A/B 参数对照表（证据粘贴在对应格或下方占位处）</span>
+        <span class="todo-label pending">A/B 参数对照表</span>
         <table class="ans">
           <tr><th>对比项</th><th>A 组</th><th>B 组</th></tr>
-          <tr><td>checkpoint 完整路径</td><td class="src">runs\go1-slope-platform\rslrl\torch\ppo\26-11-23_00-33-40-067640\checkpoints\latest.pt</td><td class="src">同左（完全相同）</td></tr>
+          <tr><td>checkpoint 完整路径</td><td class="src">runs\go1-slope-platform\rslrl\torch\ppo\26-11-29_12-13-36-911987\checkpoints\latest.pt</td><td class="src">同左（完全相同）</td></tr>
           <tr><td><code>max_speed</code> 配置值（m/s）</td><td>0.5</td><td>0.25</td></tr>
-          <tr><td>终端实际打印值</td><td><code>max_speed = 0.5</code>（注册表探针打印，见下方 A 组参数日志）</td><td><code>max_speed = 0.25</code>（见下方 B 组参数日志）</td></tr>
+          <tr><td>终端实际打印值</td><td><code>max_speed = 0.5</code>（探针打印，见下方 A 组参数日志）</td><td><code>max_speed = 0.25</code>（见下方 B 组参数日志）</td></tr>
           <tr><td><code>seed</code>、<code>num_envs</code>、观察时长</td><td>seed=42、num_envs=1、record_seconds=30</td><td>同左（完全相同）</td></tr>
-          <tr><td>其他参数、地形、目标是否保持一致</td><td colspan="2">一致：仅改 <code>go1_platform/cfg.py</code> 中 <code>max_speed</code> 一个字段；地形、目标 <code>goal_xy=(1.5, 0)</code>、checkpoint、命令行参数均不变</td></tr>
+          <tr><td>其他参数、地形、目标是否保持一致</td><td colspan="2">一致：只改了 <code>go1_platform/cfg.py</code> 里 <code>max_speed</code> 这一个字段，地形、目标 <code>goal_xy=(1.5, 0)</code>、checkpoint、命令行参数都没动</td></tr>
           <tr><td>回放画面</td><td>见下方 A 组回放画面</td><td>见下方 B 组回放画面</td></tr>
-          <tr><td>实际运动现象</td><td>画面上正常完成"平地→坡道→平台→目标附近"全程；探针遥测显示远场速度指令按 0.5 m/s 上限输出（cmd_vx≈0.500），约 5 s 抵达目标区、6 s 起进入停止区清零指令并小范围驻留，站稳计时最长约 1.1 s</td><td>画面差异不剧烈（如实说明：两组都能走完全程、肉眼难分快慢）；探针遥测显示远场指令被压到 0.25 m/s（cmd_vx≈0.250），同一时刻位置比 A 组落后约 0.3～0.5 m、进入停止区晚约 1 s，站稳计时最长约 1.1 s，两组都未达到 3 秒</td></tr>
+          <tr><td>实际运动现象</td><td>5 秒多就走到目标附近，指令清零停下；站稳计时最多 1.28 秒，约 11.8 秒时在目标旁边摔倒（fallen=1），回合重置后又爬了一次</td><td>远场指令只有 0.25，爬坡明显慢一些；上平台后在离目标 0.66 m 的位置原地踏步了近 18 秒（指令一直是 0.25 但位置几乎不动），25 秒才挪到目标附近，站稳计时 1.10 秒，30 秒超时结束</td></tr>
         </table>
       </div>
       <p class="app-desc"><b>A 组证据</b>（参数 <code>0.5</code>）</p>
@@ -596,20 +584,13 @@ max_speed 从 0.5 改为 0.25 后，只有当目标方向上的期望速度 |v_r
     <div class="q-body">
       <div class="todo">
         <span class="todo-label answer">回答内容：</span>
-        <pre class="code"># 我的结论（结合计算与实际回放）
+        <pre class="code">实际差别：两组都能爬上平台。A 组 5 秒多就到目标，站稳计时最长 1.28 秒，之后在目标旁边摔倒；B 组远场指令只有 0.25，爬坡慢一些，上平台后在离目标 0.66 m 的地方原地踏步了近 18 秒，最后 30 秒超时。画面上 B 组"慢半拍又卡住"很明显。
 
-① A/B 的实际差别：两组画面都能走完"平地→坡道→平台→目标附近"全程，肉眼差异不剧烈；
-   但探针遥测证实指令上限真的生效了——远场速度指令从 0.5 m/s 被压到 0.25 m/s，
-   B 组同一时刻比 A 组落后约 0.3～0.5 m，进入 0.25 m 停止区晚约 1 s；
-   两组的站稳计时都在约 1.1 s 处被小范围挪动打断，都没有达到连续 3 秒。
-② 上限何时生效：只有当 |v_raw| 超过 max_speed 时指令才被按比例缩小（如 [2.0,0]×0.8=1.6 m/s
-   被压到 0.5 / 0.25）；|v_raw| 本身小于上限时（如 0.24 m/s）指令原样保留——所以"改小上限"
-   并不会改变所有位置的指令，只影响离目标还较远的那一段路。
-③ 指令变化 ≠ 实际速度减半：max_speed 限制的是发给策略的期望速度指令，机器人实际运动由
-   策略输出的关节动作和物理动力学决定；策略是按 0.5 的指令分布训练出来的，B 组给 0.25 的
-   指令后并不是简单的"匀速慢一半"，起步阶段甚至走得比 0.25 还慢。
-④ 已恢复：实验结束后 cfg.py 第 29 行已恢复为 max_speed: float = 0.5，注册表探针复核
-   打印 max_speed = 0.5，代码中未保留任何临时打印。</pre>
+上限何时生效：只有算出来的 |v_raw| 超过 max_speed 才会按比例缩小，像 [2.0, 0] 算出 1.6 就被压到上限；[0.3, 0] 算出 0.24 本身就比上限小，指令不变。所以改小上限只影响离目标比较远的那一段路。
+
+为什么指令减半不等于实际速度减半：max_speed 限的是发给策略的期望速度，机器人实际怎么走还是策略输出的关节动作决定的。策略是按 0.5 的指令练出来的，突然给它 0.25，它并没有匀速慢一半，而是在平台上原地踏步了很久，这就是实际速度和指令脱节的直接证据。
+
+恢复：实验后 cfg.py 第 29 行已经改回 max_speed: float = 0.5，探针复核打印 0.5，没有留临时打印。</pre>
       </div>
     </div>
   </div>
@@ -627,11 +608,22 @@ max_speed 从 0.5 改为 0.25 后，只有当目标方向上的期望速度 |v_r
       <tr><td>二.1</td><td>实操 · 训练与保存</td><td>训练命令 · PPO 更新与 Training completed · 运行目录与 latest.pt</td></tr>
       <tr><td>二.2</td><td>实操 · 训练曲线</td><td>TensorBoard 启动命令 · Loss/value 曲线截图 · 一句话观察</td></tr>
       <tr><td>二.3</td><td>实操 · 模型回放</td><td>回放命令与 checkpoint 路径 · 回放画面 · 两个行为现象</td></tr>
-      <tr><td>三.1</td><td>应用 · 定位与预测</td><td>cfg.py:29 / cfg.py:88 / env.py:111–121（115 行限速）· 远时减半、近时不变的预测</td></tr>
+      <tr><td>三.1</td><td>应用 · 定位与预测</td><td>cfg.py:29 / cfg.py:88 / env.py:111–119（115 行限速）· 远时减半、近时不变</td></tr>
       <tr><td>三.2</td><td>应用 · 定量计算</td><td>[2.0,0]：A [0.5,0,0] / B [0.25,0,0] · [0.3,0]：两组均 [0.24,0,0] · 仅 [2.0,0] 触发限速</td></tr>
       <tr><td>三.3</td><td>实操 · A/B 回放</td><td>同一 checkpoint 两组对照表 · 参数生效日志 · 两组回放画面</td></tr>
       <tr><td>三.4</td><td>应用 · 解释与恢复</td><td>差异如实说明 · 上限只在 |v_raw| 超限时生效 · 指令 ≠ 实际速度 · 已恢复 0.5</td></tr>
     </table>
+  </div>
+</section>
+
+<!-- ==================== 视频展示 ==================== -->
+<section>
+  <div class="sec-head"><h2>经验分享视频</h2><span class="score">小红书竖屏 · 68 秒</span></div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">📺</span><span class="qtext">本周作业全程复盘（训练 → 曲线 → A/B 实验 → 心得）</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <figure class="shot missing" data-file="xhs_video" style="max-width: 480px; margin: 12px auto 0"><img src="../assets/week6/xhs_video.png" alt="经验分享视频封面"><video src="../assets/week6/xhs_video.mp4" controls preload="metadata"></video></figure>
+    </div>
   </div>
 </section>
 

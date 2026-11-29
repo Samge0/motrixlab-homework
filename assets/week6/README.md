@@ -8,11 +8,12 @@
 | `run_dir` | 本次运行目录及文件截图（含 `checkpoints/latest.pt`、`model_50..499.pt`） | 二.1（a） |
 | `tb_page` | TensorBoard 页面证据（runs 侧栏 + Loss/Perf 曲线卡片） | 二.2（b） |
 | `tb_curve` | `Loss/value` 曲线卡片截图（本次 128-env 运行） | 二.2（b） |
-| `play_screen` | 加载 latest.pt 回放画面（png=2/10/20/28s 帧拼图，mp4=30s 完整录像） | 二.3（c） |
-| `groupA_scale_log` | A 组参数生效日志（cfg.py:29 = 0.5 + 探针打印 + 遥测 cmd_vx≈0.500） | 三.3（c） |
-| `groupA_play` | A 组回放画面（png=2/4/6/12s 帧拼图，mp4=30s 完整录像） | 三.3（c） |
-| `groupB_scale_log` | B 组参数生效日志（cfg.py:29 改为 0.25 + 探针打印 + 遥测 cmd_vx≈0.250） | 三.3（c） |
-| `groupB_play` | B 组回放画面（png=2/4/6/12s 帧拼图，mp4=30s 完整录像） | 三.3（c） |
+| `play_screen` | 加载 latest.pt 回放画面（png=2/6/12/26s 帧拼图，mp4=30s 完整录像；12s 帧是摔倒后重置的出生点） | 二.3（c） |
+| `groupA_scale_log` | A 组参数生效日志（cfg.py:29 = 0.5 + 探针打印 + 遥测 cmd_vx≈0.5，含 fallen/Episode=1 回合结束行） | 三.3（c） |
+| `groupA_play` | A 组回放画面（png=2/6/12/26s 帧拼图，mp4=30s 完整录像） | 三.3（c） |
+| `groupB_scale_log` | B 组参数生效日志（cfg.py:29 改为 0.25 + 探针打印 + 遥测 cmd_vx≈0.25，含 7→24s 原地踏步与 timeout 结束行） | 三.3（c） |
+| `groupB_play` | B 组回放画面（png=2/6/12/26s 帧拼图，mp4=30s 完整录像） | 三.3（c） |
+| `xhs_video` | 经验分享视频（小红书竖屏 68s，OpenFilm+本地 TTS，展示在 week6.html 底部） | 页面底部展示 |
 
 三.1（a）的 cfg / env 代码截图为定位表形式（见页面内表格），不占用本目录文件名。
 
