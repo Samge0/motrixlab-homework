@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotrixLab 第五期课后作业 · 第七周（第 12 讲）</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #eef4fb 0%, #f5f7fa 40%, #eaf3ee 100%);
+    color: #1f2937;
+    line-height: 1.75;
+    padding: 32px 4vw 64px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header.card {
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 28px rgba(31,60,110,.08);
+    margin-bottom: 26px;
+  }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: .5px; margin-bottom: 6px; }
+  .sub { color: #6b7280; font-size: 14px; }
+  .sub a { color: #1d4ed8; text-decoration: none; border-bottom: 1px dashed rgba(29,78,216,.45); cursor: pointer; }
+  .sub a:hover { border-bottom-style: solid; }
+  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(22,101,52,.08); color: #166534; border: 1px solid rgba(22,101,52,.18);
+    font-weight: 600;
+  }
+  .chip.blue { background: rgba(29,78,216,.07); color: #1d4ed8; border-color: rgba(29,78,216,.18); }
+  .chip.amber { background: rgba(180,83,9,.08); color: #b45309; border-color: rgba(180,83,9,.2); }
+  .chip.btn {
+    cursor: pointer; user-select: none;
+    background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.28);
+    transition: background .15s;
+  }
+  .chip.btn:hover { background: rgba(29,78,216,.16); }
+  .chip.btn:active { transform: scale(.97); }
+
+  /* 章节 */
+  section { margin-bottom: 30px; }
+  .sec-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .sec-head h2 { font-size: 19px; font-weight: 700; }
+  .sec-head .score {
+    font-size: 12.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 3px 12px; border-radius: 999px;
+  }
+  .q-card {
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+  }
+  .q-card.collapsed { padding: 14px 24px; }
+  .q-title {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 15.5px; font-weight: 600; margin-bottom: 12px;
+    cursor: pointer; user-select: none;
+    border-radius: 8px;
+  }
+  .q-card.collapsed .q-title { margin-bottom: 0; }
+  .q-title:focus-visible { outline: 2px solid rgba(29,78,216,.45); outline-offset: 2px; }
+  .q-title .qno {
+    flex-shrink: 0; min-width: 30px;
+    color: #1d4ed8; font-weight: 800;
+  }
+  .q-title .qtext { flex: 1; }
+  .q-title .pts { color: #9ca3af; font-size: 13px; font-weight: 500; }
+  .q-title .chev {
+    flex-shrink: 0; margin-left: 6px; margin-top: 4px;
+    color: #94a3b8; font-size: 13px;
+    transition: transform .2s ease;
+  }
+  .q-card.collapsed .chev { transform: rotate(-90deg); }
+  .q-card.collapsed .q-body { display: none; }
+  .q-card.collapsed ul.opts { display: none; }
+  .q-copy {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; margin-left: 4px; margin-top: 1px;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 7px;
+    background: rgba(255,255,255,.7); color: #94a3b8;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s, transform .1s;
+  }
+  .q-copy:hover { background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.3); }
+  .q-copy:active { transform: scale(.9); }
+  .q-copy svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .q-copy.copied { color: #15803d; border-color: rgba(22,163,74,.4); background: rgba(22,163,74,.08); }
+
+  /* 选择题选项 */
+  ul.opts { list-style: none; }
+  ul.opts li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 8px 12px; border-radius: 10px;
+    margin-bottom: 6px; font-size: 14.5px;
+    border: 1px solid transparent;
+  }
+  ul.opts li .letter { font-weight: 700; color: #64748b; flex-shrink: 0; }
+  ul.opts li.correct {
+    background: rgba(22,163,74,.10);
+    border: 1px solid rgba(22,163,74,.35);
+    font-weight: 600;
+  }
+  ul.opts li.correct .letter { color: #15803d; }
+  ul.opts li.correct::after {
+    content: "✓";
+    margin-left: auto; flex-shrink: 0;
+    font-size: 13px; font-weight: 800; color: #15803d;
+    align-self: center;
+  }
+
+  .q-body { font-size: 14.5px; }
+  .q-body .app-desc { font-size: 14px; color: #374151; margin-bottom: 10px; }
+
+  /* 回答 / 证据框：label 外置左上（legend 骑缝式） */
+  .todo {
+    position: relative;
+    border: 1.5px dashed rgba(29,78,216,.35);
+    background: rgba(29,78,216,.04);
+    border-radius: 12px;
+    padding: 16px 18px 14px;
+    margin-top: 20px;
+  }
+  .todo .todo-label {
+    position: absolute; top: -13px; left: 14px;
+    font-size: 12.5px; font-weight: 700;
+    padding: 2px 12px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .todo .todo-label.answer {
+    color: #475569; background: rgba(245,247,250,.97);
+    border: 1px solid rgba(100,116,139,.3);
+  }
+  .todo .todo-label.pending {
+    color: #1d4ed8; background: rgba(228,238,252,.97);
+    border: 1px solid rgba(29,78,216,.32);
+  }
+  .todo textarea {
+    width: 100%; min-height: 96px; resize: vertical;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 10px;
+    background: rgba(255,255,255,.85); color: #1f2937;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13.5px; line-height: 1.6; padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .todo textarea.slim { min-height: 52px; }
+  .todo textarea:focus { outline: 2px solid rgba(29,78,216,.35); }
+
+  /* 截图 / 视频占位 view */
+  .shot {
+    margin: 12px 0 0;
+    border: 1px solid rgba(100,116,139,.22);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,.72);
+  }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    cursor: zoom-in;
+  }
+  .shot video {
+    display: block; width: 100%; height: auto;
+    background: rgba(15,23,42,.05);
+  }
+  .shot figcaption {
+    font-size: 12px; color: #64748b; padding: 6px 12px;
+    border-top: 1px solid rgba(100,116,139,.15);
+  }
+  .shot figcaption code { font-size: 11.5px; }
+  .shot.missing { border-style: dashed; background: rgba(100,116,139,.05); }
+  .shot.missing::before {
+    content: "证据文件 → " attr(data-file);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 140px; color: #94a3b8; font-size: 13px;
+  }
+
+  /* 图片大图查看层 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(15,23,42,.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 32px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%; max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  }
+  .lightbox .lb-close {
+    position: absolute; top: 18px; right: 22px;
+    font-size: 26px; line-height: 1;
+    color: rgba(255,255,255,.85);
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .lightbox .lb-close:hover { background: rgba(255,255,255,.22); }
+  pre.code {
+    background: rgba(15,23,42,.05);
+    border: 1px solid rgba(100,116,139,.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13px; line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    margin: 10px 0;
+    color: #334155;
+  }
+  pre.code.ascii { white-space: pre; word-break: normal; overflow-wrap: normal; overflow-x: auto; font-size: 12px; }
+  table.ans {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+    margin: 10px 0;
+  }
+  table.ans th, table.ans td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: left;
+    vertical-align: top;
+  }
+  table.ans th { background: rgba(29,78,216,.06); font-weight: 700; text-align: center; }
+  table.ans td.src { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; color: #475569; word-break: break-word; overflow-wrap: anywhere; }
+  table.ans code { font-size: 12px; }
+  footer {
+    text-align: center; color: #94a3b8; font-size: 12.5px; margin-top: 36px;
+  }
+
+  /* 底部答题卡总览 */
+  .sheet {
+    scroll-margin-top: 20px;
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .sheet-toggle {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+    padding: 15px 24px;
+    background: none; border: none; cursor: pointer;
+    font: inherit; color: inherit; text-align: left;
+  }
+  .sheet-toggle:hover { background: rgba(29,78,216,.04); }
+  .sheet-toggle .sheet-title {
+    font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .sheet-toggle .sheet-title .dot {
+    font-size: 11.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 1px 10px; border-radius: 999px;
+  }
+  .sheet-toggle .chev {
+    color: #94a3b8; font-size: 13px; transition: transform .2s ease;
+  }
+  .sheet.collapsed .sheet-toggle .chev { transform: rotate(-90deg); }
+  .sheet-body {
+    display: none; padding: 4px 24px 20px;
+  }
+  .sheet.open .sheet-body { display: block; }
+  table.ref {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: center;
+  }
+  table.ref th { background: rgba(29,78,216,.06); font-weight: 700; }
+  table.ref td.rowhead { font-weight: 700; background: rgba(22,163,74,.05); white-space: nowrap; }
+  table.ref td .ans { color: #15803d; font-weight: 800; }
+  .sheet .sheet-hint { font-size: 12.5px; color: #94a3b8; margin-top: 10px; }
+  code {
+    background: rgba(100,116,139,.12); border-radius: 5px;
+    padding: 1px 6px; font-size: .92em;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: #334155;
+  }
+  .gh-link {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(31,60,110,.12);
+    color: #1f2937;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .gh-link:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(31,60,110,.18); }
+  .gh-link svg { width: 22px; height: 22px; fill: currentColor; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .q-card, header.card { box-shadow: none; backdrop-filter: none; background: #fff; }
+    .q-card.collapsed .q-body { display: block; }
+    .q-card.collapsed ul.opts { display: block; }
+    .chip.btn, .gh-link { display: none; }
+    .todo textarea { border: 1px solid #94a3b8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="card">
+  <h1>📚 MotrixLab 第五期课后作业 · 第七周（第 12 讲）</h1>
+  <p class="sub">Go1 的路点导航训练 · 代码版本以 <b>MotrixLab v0.4.0b1</b> 为准 · <a href="https://ucnj8k63v5wn.feishu.cn/wiki/UkNdw3BLhiMuF7kOQRecu8yxnkc" target="_blank">飞书作业原文 ↗</a></p>
+  <div class="chips">
+    <span class="chip">满分 100 分</span>
+    <span class="chip blue">Go1 · go1-waypoint-flat · v0.4.0b1 · RSL-RL PPO</span>
+    <span class="chip btn" id="toggleAll" role="button" tabindex="0">折叠全部</span>
+  </div>
+</header>
+
+<!-- ==================== 一 选择题 ==================== -->
+<section>
+  <div class="sec-head"><h2>一、路点导航基础知识（单选 10 题）</h2><span class="score">40 分 · 每题 4 分</span></div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.1</span><span class="qtext">本周任务的完整目标是？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li><span class="letter">A.</span><span>只要走得越快越好</span></li>
+      <li class="correct"><span class="letter">B.</span><span>依次经过 A、B、C，并在最终路点 C 附近连续站稳 3 秒</span></li>
+      <li><span class="letter">C.</span><span>直接前往任意一个路点即可结束</span></li>
+      <li><span class="letter">D.</span><span>在坡道顶部完成跳跃</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.2</span><span class="qtext">代码中的路点索引为 <code>0</code> 时，当前目标是？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li><span class="letter">A.</span><span>路点 C</span></li>
+      <li><span class="letter">B.</span><span>随机路点</span></li>
+      <li><span class="letter">C.</span><span>任务已经成功</span></li>
+      <li class="correct"><span class="letter">D.</span><span>路点 A</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.3</span><span class="qtext">正常情况下，机器人进入中间路点 A 的到达范围后，任务应怎样变化？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li class="correct"><span class="letter">A.</span><span>当前目标切换为 B，继续本回合</span></li>
+      <li><span class="letter">B.</span><span>立即判定整条路线成功</span></li>
+      <li><span class="letter">C.</span><span>重新出生，再去 A</span></li>
+      <li><span class="letter">D.</span><span>永远停留在 A</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.4</span><span class="qtext">导航规则与 Actor 的分工，哪项正确？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li><span class="letter">A.</span><span>导航规则直接输出 12 个关节动作，Actor 只画路线</span></li>
+      <li><span class="letter">B.</span><span>Actor 负责读取 XML 并移动路点</span></li>
+      <li class="correct"><span class="letter">C.</span><span>导航规则生成速度指令，Actor 根据指令和身体状态生成关节动作</span></li>
+      <li><span class="letter">D.</span><span>两者都只负责保存模型</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.5</span><span class="qtext">关于最终路点 C 的成功判定，正确的是？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li><span class="letter">A.</span><span>只要机身碰到 C 的显示圆盘就成功</span></li>
+      <li class="correct"><span class="letter">B.</span><span>路线阶段已推进到 C，并在 C 附近连续满足站稳条件 3 秒</span></li>
+      <li><span class="letter">C.</span><span>无论是否经过 A、B，只要经过 C 就成功</span></li>
+      <li><span class="letter">D.</span><span>只要速度很大就成功</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.6</span><span class="qtext">连续站立计时过程中，如果某一步不再满足稳定条件，计时应怎样处理？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li class="correct"><span class="letter">A.</span><span>清零，重新累计连续合格时间</span></li>
+      <li><span class="letter">B.</span><span>继续累计之前的时间</span></li>
+      <li><span class="letter">C.</span><span>直接补到 3 秒</span></li>
+      <li><span class="letter">D.</span><span>把路点 C 移到机器人脚下</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.7</span><span class="qtext">进入 <code>stop_radius</code> 后，导航规则对速度指令的处理是？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li><span class="letter">A.</span><span>只将向前速度加倍</span></li>
+      <li><span class="letter">B.</span><span>只保留最大转弯速度</span></li>
+      <li><span class="letter">C.</span><span>不改变任何指令</span></li>
+      <li class="correct"><span class="letter">D.</span><span>前后、左右和转弯速度指令全部归零</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.8</span><span class="qtext"><code>route_markers.xml</code> 中的路点圆盘和路线连线主要有什么作用？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li><span class="letter">A.</span><span>充当必须跨越的障碍物</span></li>
+      <li><span class="letter">B.</span><span>替代策略网络控制关节</span></li>
+      <li class="correct"><span class="letter">C.</span><span>显示路线和路点，便于回放观察，不参与碰撞</span></li>
+      <li><span class="letter">D.</span><span>决定 PPO 的学习率</span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.9</span><span class="qtext">想从日志了解每个已结束回合完成了几个路点，应关注哪个指标？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li class="correct"><span class="letter">A.</span><span><code>waypoints_completed/Episode</code></span></li>
+      <li><span class="letter">B.</span><span><code>num_envs</code></span></li>
+      <li><span class="letter">C.</span><span><code>seed</code></span></li>
+      <li><span class="letter">D.</span><span><code>checkpoint.interval</code></span></li>
+    </ul>
+  </div>
+  <div class="q-card">
+    <div class="q-title"><span class="qno">一.10</span><span class="qtext">如果以后修改 Python 配置中的路点位置，为使画面与实际判定一致，还应同步修改什么？</span><span class="pts">4 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <ul class="opts">
+      <li><span class="letter">A.</span><span>Python 解释器版本</span></li>
+      <li><span class="letter">B.</span><span>所有机器人的关节数量</span></li>
+      <li><span class="letter">C.</span><span>TensorBoard 端口</span></li>
+      <li class="correct"><span class="letter">D.</span><span>XML 中对应路点和连线的位置</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 二 基础实操 ==================== -->
+<section>
+  <div class="sec-head"><h2>二、基础实操：跑通一次路点导航训练闭环</h2><span class="score">30 分</span></div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.(a)</span><span class="qtext">训练与模型保存</span><span class="pts">10 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <p class="app-desc">使用课程提供的 go1-waypoint-flat 任务完成小规模训练，保留完整运行目录。</p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">我的训练命令：
+.venv\Scripts\python.exe -X utf8 scripts/train.py \
+    task=go1-waypoint-flat/rslrl.ppo num_envs=128 seed=42 \
+    algo.max_iterations=1000 render=false play=false
+
+我的运行目录：
+runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962
+
+我的 checkpoint 路径：
+runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt</pre>
+              <figure class="shot missing" data-file="train_log"><img src="../assets/week7/train_log.png" alt="训练终端输出：启动参数、reward 上升与 Training completed 结束横幅"><video src="../assets/week7/train_log.mp4" controls preload="metadata"></video><figcaption>训练终端输出：启动参数、reward 上升与 Training completed 结束横幅</figcaption></figure>
+              <figure class="shot missing" data-file="run_dir"><img src="../assets/week7/run_dir.png" alt="运行目录与 checkpoints/latest.pt"><video src="../assets/week7/run_dir.mp4" controls preload="metadata"></video><figcaption>运行目录与 checkpoints/latest.pt</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.(b)</span><span class="qtext">TensorBoard 曲线观察</span><span class="pts">10 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">我的 TensorBoard 命令：
+.venv\Scripts\python.exe -m tensorboard.main --logdir runs/go1-waypoint-flat --port 6417
+
+选择的运行记录：26-11-29_17-57-03-716962
+
+曲线指标名称：Loss/value</pre>
+              <figure class="shot missing" data-file="tb_curve"><img src="../assets/week7/tb_curve.png" alt="TensorBoard Loss/value 曲线（本次运行）"><video src="../assets/week7/tb_curve.mp4" controls preload="metadata"></video><figcaption>TensorBoard Loss/value 曲线（本次运行）</figcaption></figure>
+        <pre class="code">价值损失前 200 轮从 0.6 附近压到 0.05 上下低位波动，900 轮后又抬回 0.5 左右——后段策略开始稳定完成全程并练终点站稳，价值目标在变，误差跟着回升。短训没有收敛，训练正常跑完；日志里 waypoints_completed/Episode 也涨到了 2.33。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">二.(c)</span><span class="qtext">策略回放与行为观察</span><span class="pts">10 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">我的回放命令：
+.venv\Scripts\python.exe -X utf8 scripts/play.py \
+    env=go1-waypoint-flat policy="runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt" \
+    num_envs=1 seed=42 record_video=true record_seconds=15 \
+    record_width=1280 record_height=720
+
+实际使用的 checkpoint 路径：
+runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt</pre>
+              <figure class="shot missing" data-file="play_video"><img src="../assets/week7/play_video.png" alt="策略回放录像（15 秒，slow_radius=0.8）"><video src="../assets/week7/play_video.mp4" controls preload="metadata"></video><figcaption>策略回放录像（15 秒，slow_radius=0.8）</figcaption></figure>
+              <figure class="shot missing" data-file="play_frames"><img src="../assets/week7/play_frames.png" alt="回放录像抽帧（0.5s / 4s / 8s / 12s）"><video src="../assets/week7/play_frames.mp4" controls preload="metadata"></video><figcaption>回放录像抽帧（0.5s / 4s / 8s / 12s）</figcaption></figure>
+        <pre class="code">出生后先朝 A 直线走，约 2 秒进入 A 圈切目标 B，转弯很明显；随后经 B 转向 C，8.5 秒前后到 C，指令归零原地站稳，11.6 秒站满 3 秒判定成功、自动开新回合。全程没有摔倒也没有出界。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 三 参数拓展 ==================== -->
+<section>
+  <div class="sec-head"><h2>三、参数拓展：减速半径变大后，会发生什么？</h2><span class="score">30 分</span></div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.(a)</span><span class="qtext">定位参数并先做预测</span><span class="pts">6 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <p class="app-desc">调用关系：cfg.py 的 WaypointTaskCfg.slow_radius → env.py 的 _update_goal_commands() 读取 self.cfg.task 并传入 slow_radius=task.slow_radius → logic.py 的 command_from_target() 按目标距离与 slow_radius 缩放平移指令。</p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <table class="ans">
+          <tr><th style="width:26%">截图项</th><th>文件路径（相对仓库根）</th><th style="width:30%">函数 / 位置</th><th style="width:14%">关键行号</th></tr>
+          <tr><td>cfg 字段</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_waypoint/cfg.py</td><td>WaypointTaskCfg.slow_radius（默认 0.8）</td><td class="src">59–68</td></tr>
+          <tr><td>env 读取并传参</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_waypoint/env.py</td><td>Go1WaypointFlatTask._update_goal_commands()：第 85 行 task = self.cfg.task，第 95 行显式传 slow_radius=task.slow_radius</td><td class="src">84–103</td></tr>
+          <tr><td>logic 使用参数</td><td class="src">motrix_envs/src/motrix_envs/locomotion/quadruped/go1_waypoint/logic.py</td><td>command_from_target()：第 67 行 approach_factor = clip(distance/slow_radius, 0, 1) 缩放平移指令；第 77 行 stop_radius 内指令归零</td><td class="src">25, 67, 77</td></tr>
+        </table>
+              <figure class="shot missing" data-file="code_cfg"><img src="../assets/week7/code_cfg.png" alt="cfg.py — WaypointTaskCfg.slow_radius 字段"><video src="../assets/week7/code_cfg.mp4" controls preload="metadata"></video><figcaption>cfg.py — WaypointTaskCfg.slow_radius 字段</figcaption></figure>
+              <figure class="shot missing" data-file="code_env"><img src="../assets/week7/code_env.png" alt="env.py — _update_goal_commands() 读取并显式传参"><video src="../assets/week7/code_env.mp4" controls preload="metadata"></video><figcaption>env.py — _update_goal_commands() 读取并显式传参</figcaption></figure>
+              <figure class="shot missing" data-file="code_logic"><img src="../assets/week7/code_logic.png" alt="logic.py — command_from_target() 接近系数与指令合成"><video src="../assets/week7/code_logic.mp4" controls preload="metadata"></video><figcaption>logic.py — command_from_target() 接近系数与指令合成</figcaption></figure>
+        <pre class="code">我的改前预测：减速半径翻倍后，机器人在离目标 1.6 m 就开始减速，同一距离的接近系数减半、前进指令也跟着减半，靠近路点会更早放慢；转弯指令不受影响，进 stop_radius 后仍然全部归零。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.(b)</span><span class="qtext">固定输入的小计算</span><span class="pts">6 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <p class="app-desc">机器人在 (0,0)、朝向 0，目标 (0.4, 0)：distance = 0.4 m，body_x = 0.4，heading_error = 0 → heading_factor = 1；linear_kp×body_x = 0.32，未触及 ±0.6 限幅。</p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <table class="ans">
+          <tr><th style="width:22%">项目</th><th>A 组：slow_radius = 0.8</th><th>B 组：slow_radius = 1.6</th></tr>
+          <tr><td>接近系数及计算过程</td><td>clip(0.4 / 0.8, 0, 1) = 0.5</td><td>clip(0.4 / 1.6, 0, 1) = 0.25</td></tr>
+          <tr><td>前进速度指令及计算过程</td><td>clip(0.8×0.4, ±0.6) × 1 × 0.5 = 0.32 × 0.5 = <b>0.16 m/s</b></td><td>clip(0.8×0.4, ±0.6) × 1 × 0.25 = 0.32 × 0.25 = <b>0.08 m/s</b></td></tr>
+        </table>
+        <pre class="code">两组数值都用仓库里的 command_from_target() 实跑核对过，与手算一致：0.4 m 处 B 组指令正好是 A 组的一半。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.(c)</span><span class="qtext">同一策略的 A/B 回放</span><span class="pts">12 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <p class="app-desc">两组使用同一个 checkpoint、seed=42、num_envs=1，各观察 15 秒；仅修改 WaypointTaskCfg.slow_radius（A=0.8 → B=1.6），其余保持不变。</p>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">环境启动时按题目要求在 __init__() 的 super().__init__(...) 后加了
+print("[slow-radius-check]", self.cfg.task.slow_radius)，两组日志都留了这份打印。</pre>
+        <table class="ans">
+          <tr><th style="width:26%">项目</th><th>A 组</th><th>B 组</th></tr>
+          <tr><td>同一 checkpoint 路径</td><td class="src" colspan="2" style="text-align:left">runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt</td></tr>
+          <tr><td>种子、回放环境数、观察时长</td><td>seed=42 · num_envs=1 · 15 秒</td><td>seed=42 · num_envs=1 · 15 秒</td></tr>
+          <tr><td>环境启动时打印的 slow_radius</td><td>0.8（探针与 play 日志都打印 [slow-radius-check] 0.8）</td><td>1.6（探针与 play 日志都打印 [slow-radius-check] 1.6）</td></tr>
+          <tr><td>接近目标、转弯或停下等实际现象</td><td>11.6 秒完成 A→B→C 并在 C 站满 3 秒成功；进 C 圈后指令归零，原地站稳，没摔也没出界。</td><td>同样走完全程并站满 3 秒成功，用时 11.9 秒略慢；同距离下前进指令按比例变小，出发 1 秒时 0.301 对 A 组的 0.452。</td></tr>
+        </table>
+              <figure class="shot missing" data-file="groupA_log"><img src="../assets/week7/groupA_log.png" alt="A 组参数打印与回放遥测（slow_radius=0.8）"><video src="../assets/week7/groupA_log.mp4" controls preload="metadata"></video><figcaption>A 组参数打印与回放遥测（slow_radius=0.8）</figcaption></figure>
+              <figure class="shot missing" data-file="groupA_play"><img src="../assets/week7/groupA_play.png" alt="A 组回放录像（15 秒）"><video src="../assets/week7/groupA_play.mp4" controls preload="metadata"></video><figcaption>A 组回放录像（15 秒）</figcaption></figure>
+              <figure class="shot missing" data-file="groupB_log"><img src="../assets/week7/groupB_log.png" alt="B 组参数打印与回放遥测（slow_radius=1.6）"><video src="../assets/week7/groupB_log.mp4" controls preload="metadata"></video><figcaption>B 组参数打印与回放遥测（slow_radius=1.6）</figcaption></figure>
+              <figure class="shot missing" data-file="groupB_play"><img src="../assets/week7/groupB_play.png" alt="B 组回放录像（15 秒）"><video src="../assets/week7/groupB_play.mp4" controls preload="metadata"></video><figcaption>B 组回放录像（15 秒）</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title"><span class="qno">三.(d)</span><span class="qtext">解释结果</span><span class="pts">6 分</span><button class="q-copy" title="复制题目" aria-label="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><span class="chev">▾</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">两组都走完 A→B→C 并站满 3 秒，差别主要在指令上：距目标同样约 1.05 m 时，A 组前进指令 0.452、B 组 0.301，正好按 distance/slow_radius 缩放，走完 8 米全程只慢了约 0.3 秒，画面上几乎看不出差别。与预测一致——减速提前、同距离指令减半都是真的，只是这条路线本身短，行为差异不明显，所以按题目要求用两组参数日志和固定输入计算来说明直接影响。</pre>
+        <pre class="code">不能这样断言。速度指令只是策略的一个观测输入，机器人实际跑多快由策略学到的步态和动力学执行决定，短训策略跟踪指令本来就有误差，指令减半不等于实际速度也减半。
+
+不会生效。env.py 第 95 行显式传了 slow_radius=task.slow_radius，关键字实参优先于函数默认值；不改动 cfg 的话，环境调用永远拿到的都是 cfg 里的 0.8。
+
+实验结束后我已把 slow_radius 恢复为 0.8，并删掉了这行临时打印。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 答题卡总览 ==================== -->
+<section class="sheet collapsed" id="answerSheet">
+  <button class="sheet-toggle" id="sheetToggle" aria-expanded="false">
+    <span class="sheet-title"><span class="dot">总览</span>答案与证据速览</span>
+    <span class="chev">▾</span>
+  </button>
+  <div class="sheet-body">
+    <table class="ref">
+      <tr><th>题号</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><th>答案</th><td>B</td><td>D</td><td>A</td><td>C</td><td>B</td><td>A</td><td>D</td><td>C</td><td>A</td><td>D</td></tr>
+    </table>
+    <table class="ref" style="margin-top:14px">
+      <tr><th style="width:12%">部分</th><th style="width:20%">类型</th><th>内容</th></tr>
+      <tr><td>二.(a)</td><td>实操 · 训练保存</td><td>128 envs × 1000 iters 训练命令 · 运行目录与 checkpoints/latest.pt</td></tr>
+      <tr><td>二.(b)</td><td>实操 · 曲线观察</td><td>Loss/value 曲线与观察</td></tr>
+      <tr><td>二.(c)</td><td>实操 · 模型回放</td><td>回放命令与 checkpoint 路径 · 15 秒录像 · 行为观察</td></tr>
+      <tr><td>三.(a)</td><td>应用 · 定位与预测</td><td>cfg.py:68 / env.py:85,95 / logic.py:67,77 · 改前预测</td></tr>
+      <tr><td>三.(b)</td><td>应用 · 定量计算</td><td>A 组 0.5 / 0.16 m/s · B 组 0.25 / 0.08 m/s（函数实跑核对）</td></tr>
+      <tr><td>三.(c)</td><td>实操 · A/B 回放</td><td>同一 checkpoint 两组对照 · 参数打印 0.8 / 1.6 · 两组录像</td></tr>
+      <tr><td>三.(d)</td><td>应用 · 解释与恢复</td><td>A/B 都走完全程，指令侧差异清晰（0.452 对 0.301），行为只是略慢 · 指令≠实际速度 · 显式传参压住默认值 · 已恢复 0.8</td></tr>
+    </table>
+    <p class="sheet-hint">答案与上文标绿选项一致。</p>
+  </div>
+</section>
+
+<footer style="text-align:center;color:#9ca3af;font-size:12.5px;margin-top:8px">
+  MotrixLab 第五期实训营 · 第七周作业 · 代码版本 v0.4.0b1
+</footer>
+
+</div>
+<script>
+(function () {
+  var titles = document.querySelectorAll('.q-title');
+  titles.forEach(function (t) {
+    var toggle = function () {
+      var card = t.closest('.q-card');
+      var collapsed = card.classList.toggle('collapsed');
+      t.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      syncBtn();
+    };
+    t.addEventListener('click', toggle);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  var btn = document.getElementById('toggleAll');
+  var cards = function () { return Array.prototype.slice.call(document.querySelectorAll('.q-card')); };
+  var syncBtn = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    btn.textContent = open ? '折叠全部' : '展开全部';
+  };
+  var toggleAll = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    cards().forEach(function (c) {
+      c.classList.toggle('collapsed', open);
+      var t = c.querySelector('.q-title');
+      if (t) t.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    syncBtn();
+  };
+  btn.addEventListener('click', toggleAll);
+  btn.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAll(); }
+  });
+
+  // 截图/视频占位探测：png 或 mp4 任一存在即显示，都没有则保持占位态
+  document.querySelectorAll('figure.shot').forEach(function (fig) {
+    var base = fig.getAttribute('data-file');
+    var img = fig.querySelector('img');
+    var video = fig.querySelector('video');
+    function settle() {
+      var okImg = img && img.complete && img.naturalWidth > 0;
+      var okVid = video && video.readyState >= 2;
+      if (okImg || okVid) {
+        fig.classList.remove('missing');
+        if (img) img.style.display = okImg ? '' : 'none';
+        if (video) video.style.display = okVid ? '' : 'none';
+      } else {
+        fig.classList.add('missing');
+        if (img) img.style.display = 'none';
+        if (video) video.style.display = 'none';
+      }
+    }
+    if (img) { img.addEventListener('load', settle); img.addEventListener('error', settle); }
+    if (video) { video.addEventListener('loadeddata', settle); video.addEventListener('error', settle); }
+    settle();
+  });
+
+  // 每题复制按钮：复制题干 + 选项（含标绿答案）+ 回答内容
+  function buildCopyText(card) {
+    var title = card.querySelector('.q-title');
+    var qno = title.querySelector('.qno');
+    var qtext = title.querySelector('.qtext');
+    var lines = [];
+    var no = qno ? qno.textContent.trim() : '';
+    var q = qtext ? qtext.textContent.replace(/\s+/g, ' ').trim() : '';
+    lines.push(no ? no + ' ' + q : q);
+    card.querySelectorAll('ul.opts li').forEach(function (li) {
+      var letter = li.querySelector('.letter');
+      var text = li.querySelector('span:last-of-type');
+      var mark = li.classList.contains('correct') ? ' ✓' : '';
+      lines.push((letter ? letter.textContent.trim() : '') + ' ' + (text ? text.textContent.replace(/\s+/g, ' ').trim() : '') + mark);
+    });
+    card.querySelectorAll('.app-desc').forEach(function (el) {
+      lines.push(el.textContent.replace(/\s+/g, ' ').trim());
+    });
+    card.querySelectorAll('.todo').forEach(function (todo) {
+      lines.push('回答内容：');
+      todo.querySelectorAll('pre.code, table.ans tr').forEach(function (el) {
+        if (el.tagName === 'TR') {
+          var cells = el.querySelectorAll('th, td');
+          var row = [];
+          cells.forEach(function (c) { row.push(c.textContent.replace(/\s+/g, ' ').trim()); });
+          lines.push(row.join(' | '));
+        } else {
+          lines.push(el.textContent.trimEnd());
+        }
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll('.q-copy').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();  // 不触发题目折叠
+      var card = btn.closest('.q-card');
+      var text = buildCopyText(card);
+      var done = function () {
+        btn.classList.add('copied');
+        btn.title = '已复制';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.title = '复制题目';
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  // 底部答题卡总览折叠
+  var sheet = document.getElementById('answerSheet');
+  var sheetToggle = document.getElementById('sheetToggle');
+  sheetToggle.addEventListener('click', function () {
+    var open = sheet.classList.toggle('open');
+    sheet.classList.toggle('collapsed', !open);
+    sheetToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 图片大图查看（lightbox）
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = '<img alt="大图预览"><span class="lb-close" title="关闭">×</span>';
+  document.body.appendChild(lightbox);
+  var lbImg = lightbox.querySelector('img');
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lbImg.src = '';
+  }
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      if (!img.complete || img.naturalWidth === 0) return;
+      lbImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
