@@ -338,7 +338,7 @@
 
 <header class="card">
   <h1>📚 MotrixLab 第五期课后作业 · 第七周（第 12 讲）</h1>
-  <p class="sub">Go1 的路点导航训练 · 代码版本以 <b>MotrixLab v0.4.0b1</b> 为准 · <a href="https://ucnj8k63v5wn.feishu.cn/wiki/UkNdw3BLhiMuF7kOQRecu8yxnkc" target="_blank">飞书作业原文 ↗</a></p>
+  <p class="sub">Go1 的路点导航训练 · 代码版本以 <b>MotrixLab v0.4.0b1</b> 为准 · <a href="https://my.feishu.cn/wiki/J8wIwkzLPiVXFrklVzPc87vRn2c?from=from_copylink" target="_blank">飞书作业原文 ↗</a></p>
   <div class="chips">
     <span class="chip">满分 100 分</span>
     <span class="chip blue">Go1 · go1-waypoint-flat · v0.4.0b1 · RSL-RL PPO</span>
@@ -457,10 +457,10 @@
     algo.max_iterations=1000 render=false play=false
 
 我的运行目录：
-runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962
+runs/go1-waypoint-flat/rslrl/torch/ppo/26-12-03_18-56-18-902753
 
 我的 checkpoint 路径：
-runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt</pre>
+runs/go1-waypoint-flat/rslrl/torch/ppo/26-12-03_18-56-18-902753/checkpoints/latest.pt</pre>
               <figure class="shot missing" data-file="train_log"><img src="../assets/week7/train_log.png" alt="训练终端输出：启动参数、reward 上升与 Training completed 结束横幅"><video src="../assets/week7/train_log.mp4" controls preload="metadata"></video><figcaption>训练终端输出：启动参数、reward 上升与 Training completed 结束横幅</figcaption></figure>
               <figure class="shot missing" data-file="run_dir"><img src="../assets/week7/run_dir.png" alt="运行目录与 checkpoints/latest.pt"><video src="../assets/week7/run_dir.mp4" controls preload="metadata"></video><figcaption>运行目录与 checkpoints/latest.pt</figcaption></figure>
       </div>
@@ -475,7 +475,7 @@ runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/late
         <pre class="code">我的 TensorBoard 命令：
 .venv\Scripts\python.exe -m tensorboard.main --logdir runs/go1-waypoint-flat --port 6417
 
-选择的运行记录：26-11-29_17-57-03-716962
+选择的运行记录：26-12-03_18-56-18-902753
 
 曲线指标名称：Loss/value</pre>
               <figure class="shot missing" data-file="tb_curve"><img src="../assets/week7/tb_curve.png" alt="TensorBoard Loss/value 曲线（本次运行）"><video src="../assets/week7/tb_curve.mp4" controls preload="metadata"></video><figcaption>TensorBoard Loss/value 曲线（本次运行）</figcaption></figure>
@@ -491,12 +491,12 @@ runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/late
         <span class="todo-label answer">回答内容：</span>
         <pre class="code">我的回放命令：
 .venv\Scripts\python.exe -X utf8 scripts/play.py \
-    env=go1-waypoint-flat policy="runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt" \
+    env=go1-waypoint-flat policy="runs/go1-waypoint-flat/rslrl/torch/ppo/26-12-03_18-56-18-902753/checkpoints/latest.pt" \
     num_envs=1 seed=42 record_video=true record_seconds=15 \
     record_width=1280 record_height=720
 
 实际使用的 checkpoint 路径：
-runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt</pre>
+runs/go1-waypoint-flat/rslrl/torch/ppo/26-12-03_18-56-18-902753/checkpoints/latest.pt</pre>
               <figure class="shot missing" data-file="play_video"><img src="../assets/week7/play_video.png" alt="策略回放录像（15 秒，slow_radius=0.8）"><video src="../assets/week7/play_video.mp4" controls preload="metadata"></video><figcaption>策略回放录像（15 秒，slow_radius=0.8）</figcaption></figure>
               <figure class="shot missing" data-file="play_frames"><img src="../assets/week7/play_frames.png" alt="回放录像抽帧（0.5s / 4s / 8s / 12s）"><video src="../assets/week7/play_frames.mp4" controls preload="metadata"></video><figcaption>回放录像抽帧（0.5s / 4s / 8s / 12s）</figcaption></figure>
         <pre class="code">出生后先朝 A 直线走，约 2 秒进入 A 圈切目标 B，转弯很明显；随后经 B 转向 C，8.5 秒前后到 C，指令归零原地站稳，11.6 秒站满 3 秒判定成功、自动开新回合。全程没有摔倒也没有出界。</pre>
@@ -555,7 +555,7 @@ runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/late
 print("[slow-radius-check]", self.cfg.task.slow_radius)，两组日志都留了这份打印。</pre>
         <table class="ans">
           <tr><th style="width:26%">项目</th><th>A 组</th><th>B 组</th></tr>
-          <tr><td>同一 checkpoint 路径</td><td class="src" colspan="2" style="text-align:left">runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962/checkpoints/latest.pt</td></tr>
+          <tr><td>同一 checkpoint 路径</td><td class="src" colspan="2" style="text-align:left">runs/go1-waypoint-flat/rslrl/torch/ppo/26-12-03_18-56-18-902753/checkpoints/latest.pt</td></tr>
           <tr><td>种子、回放环境数、观察时长</td><td>seed=42 · num_envs=1 · 15 秒</td><td>seed=42 · num_envs=1 · 15 秒</td></tr>
           <tr><td>环境启动时打印的 slow_radius</td><td>0.8（探针与 play 日志都打印 [slow-radius-check] 0.8）</td><td>1.6（探针与 play 日志都打印 [slow-radius-check] 1.6）</td></tr>
           <tr><td>接近目标、转弯或停下等实际现象</td><td>11.6 秒完成 A→B→C 并在 C 站满 3 秒成功；进 C 圈后指令归零，原地站稳，没摔也没出界。</td><td>同样走完全程并站满 3 秒成功，用时 11.9 秒略慢；同距离下前进指令按比例变小，出发 1 秒时 0.301 对 A 组的 0.452。</td></tr>

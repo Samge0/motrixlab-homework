@@ -1,7 +1,8 @@
 # week7 证据文件约定（go1-waypoint-flat · v0.4.0b1）
 
-训练 run：`runs/go1-waypoint-flat/rslrl/torch/ppo/26-11-29_17-57-03-716962`
+训练 run：`runs/go1-waypoint-flat/rslrl/torch/ppo/26-12-03_18-56-18-902753`
 （128 envs × 1000 iters，seed=42；checkpoint：`checkpoints/latest.pt`）
+本套证据为复跑复核版（2026-12-03），与首跑（26-11-29_17-57-03）数值一致。
 
 | 文件名 | 内容 | 来源 |
 | --- | --- | --- |
