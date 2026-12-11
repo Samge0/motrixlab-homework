@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotrixLab 第五期结营作业 · MotrixArena S1 越障导航（第一阶段）</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #eef4fb 0%, #f5f7fa 40%, #eaf3ee 100%);
+    color: #1f2937;
+    line-height: 1.75;
+    padding: 32px 4vw 64px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header.card {
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 28px rgba(31,60,110,.08);
+    margin-bottom: 26px;
+  }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: .5px; margin-bottom: 6px; }
+  .sub { color: #6b7280; font-size: 14px; }
+  .sub a { color: #1d4ed8; text-decoration: none; border-bottom: 1px dashed rgba(29,78,216,.45); cursor: pointer; }
+  .sub a:hover { border-bottom-style: solid; }
+  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(22,101,52,.08); color: #166534; border: 1px solid rgba(22,101,52,.18);
+    font-weight: 600;
+  }
+  .chip.blue { background: rgba(29,78,216,.07); color: #1d4ed8; border-color: rgba(29,78,216,.18); }
+  .chip.amber { background: rgba(180,83,9,.08); color: #b45309; border-color: rgba(180,83,9,.2); }
+  .chip.btn {
+    cursor: pointer; user-select: none;
+    background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.28);
+    transition: background .15s;
+  }
+  .chip.btn:hover { background: rgba(29,78,216,.16); }
+  .chip.btn:active { transform: scale(.97); }
+
+  /* 章节 */
+  section { margin-bottom: 30px; }
+  .sec-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .sec-head h2 { font-size: 19px; font-weight: 700; }
+  .sec-head .score {
+    font-size: 12.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 3px 12px; border-radius: 999px;
+  }
+  .q-card {
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+  }
+  .q-card.collapsed { padding: 14px 24px; }
+  .q-title {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 15.5px; font-weight: 600; margin-bottom: 12px;
+    cursor: pointer; user-select: none;
+    border-radius: 8px;
+  }
+  .q-card.collapsed .q-title { margin-bottom: 0; }
+  .q-title:focus-visible { outline: 2px solid rgba(29,78,216,.45); outline-offset: 2px; }
+  .q-title .qno {
+    flex-shrink: 0; min-width: 30px;
+    color: #1d4ed8; font-weight: 800;
+  }
+  .q-title .qtext { flex: 1; }
+  .q-title .pts { color: #9ca3af; font-size: 13px; font-weight: 500; }
+  .q-title .chev {
+    flex-shrink: 0; margin-left: 6px; margin-top: 4px;
+    color: #94a3b8; font-size: 13px;
+    transition: transform .2s ease;
+  }
+  .q-card.collapsed .chev { transform: rotate(-90deg); }
+  .q-card.collapsed .q-body { display: none; }
+  .q-card.collapsed ul.opts { display: none; }
+  .q-copy {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; margin-left: 4px; margin-top: 1px;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 7px;
+    background: rgba(255,255,255,.7); color: #94a3b8;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s, transform .1s;
+  }
+  .q-copy:hover { background: rgba(29,78,216,.08); color: #1d4ed8; border-color: rgba(29,78,216,.3); }
+  .q-copy:active { transform: scale(.9); }
+  .q-copy svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .q-copy.copied { color: #15803d; border-color: rgba(22,163,74,.4); background: rgba(22,163,74,.08); }
+
+  /* 选择题选项 */
+  ul.opts { list-style: none; }
+  ul.opts li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 8px 12px; border-radius: 10px;
+    margin-bottom: 6px; font-size: 14.5px;
+    border: 1px solid transparent;
+  }
+  ul.opts li .letter { font-weight: 700; color: #64748b; flex-shrink: 0; }
+  ul.opts li.correct {
+    background: rgba(22,163,74,.10);
+    border: 1px solid rgba(22,163,74,.35);
+    font-weight: 600;
+  }
+  ul.opts li.correct .letter { color: #15803d; }
+  ul.opts li.correct::after {
+    content: "✓";
+    margin-left: auto; flex-shrink: 0;
+    font-size: 13px; font-weight: 800; color: #15803d;
+    align-self: center;
+  }
+
+  .q-body { font-size: 14.5px; }
+  .q-body .app-desc { font-size: 14px; color: #374151; margin-bottom: 10px; }
+
+  /* 回答 / 证据框：label 外置左上（legend 骑缝式） */
+  .todo {
+    position: relative;
+    border: 1.5px dashed rgba(29,78,216,.35);
+    background: rgba(29,78,216,.04);
+    border-radius: 12px;
+    padding: 16px 18px 14px;
+    margin-top: 20px;
+  }
+  .todo .todo-label {
+    position: absolute; top: -13px; left: 14px;
+    font-size: 12.5px; font-weight: 700;
+    padding: 2px 12px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .todo .todo-label.answer {
+    color: #475569; background: rgba(245,247,250,.97);
+    border: 1px solid rgba(100,116,139,.3);
+  }
+  .todo .todo-label.pending {
+    color: #1d4ed8; background: rgba(228,238,252,.97);
+    border: 1px solid rgba(29,78,216,.32);
+  }
+  .todo textarea {
+    width: 100%; min-height: 96px; resize: vertical;
+    border: 1px solid rgba(100,116,139,.25); border-radius: 10px;
+    background: rgba(255,255,255,.85); color: #1f2937;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13.5px; line-height: 1.6; padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .todo textarea.slim { min-height: 52px; }
+  .todo textarea:focus { outline: 2px solid rgba(29,78,216,.35); }
+
+  /* 截图 / 视频占位 view */
+  .shot {
+    margin: 12px 0 0;
+    border: 1px solid rgba(100,116,139,.22);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,.72);
+  }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    cursor: zoom-in;
+  }
+  .shot video {
+    display: block; width: 100%; height: auto;
+    background: rgba(15,23,42,.05);
+  }
+  .shot figcaption {
+    font-size: 12px; color: #64748b; padding: 6px 12px;
+    border-top: 1px solid rgba(100,116,139,.15);
+  }
+  .shot figcaption code { font-size: 11.5px; }
+  .shot.missing { border-style: dashed; background: rgba(100,116,139,.05); }
+  .shot.missing::before {
+    content: "证据文件 → " attr(data-file);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 140px; color: #94a3b8; font-size: 13px;
+  }
+
+  /* 图片大图查看层 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(15,23,42,.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 32px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%; max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  }
+  .lightbox .lb-close {
+    position: absolute; top: 18px; right: 22px;
+    font-size: 26px; line-height: 1;
+    color: rgba(255,255,255,.85);
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .lightbox .lb-close:hover { background: rgba(255,255,255,.22); }
+  pre.code {
+    background: rgba(15,23,42,.05);
+    border: 1px solid rgba(100,116,139,.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 13px; line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    margin: 10px 0;
+    color: #334155;
+  }
+  pre.code.ascii { white-space: pre; word-break: normal; overflow-wrap: normal; overflow-x: auto; font-size: 12px; }
+  table.ans {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+    margin: 10px 0;
+  }
+  table.ans th, table.ans td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: left;
+    vertical-align: top;
+  }
+  table.ans th { background: rgba(29,78,216,.06); font-weight: 700; text-align: center; }
+  table.ans td.src { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; color: #475569; word-break: break-word; overflow-wrap: anywhere; }
+  table.ans code { font-size: 12px; }
+  footer {
+    text-align: center; color: #94a3b8; font-size: 12.5px; margin-top: 36px;
+  }
+
+  /* 底部答题卡总览 */
+  .sheet {
+    scroll-margin-top: 20px;
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(31,60,110,.05);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .sheet-toggle {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+    padding: 15px 24px;
+    background: none; border: none; cursor: pointer;
+    font: inherit; color: inherit; text-align: left;
+  }
+  .sheet-toggle:hover { background: rgba(29,78,216,.04); }
+  .sheet-toggle .sheet-title {
+    font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .sheet-toggle .sheet-title .dot {
+    font-size: 11.5px; font-weight: 700; color: #b45309;
+    background: rgba(180,83,9,.08); border: 1px solid rgba(180,83,9,.2);
+    padding: 1px 10px; border-radius: 999px;
+  }
+  .sheet-toggle .chev {
+    color: #94a3b8; font-size: 13px; transition: transform .2s ease;
+  }
+  .sheet.collapsed .sheet-toggle .chev { transform: rotate(-90deg); }
+  .sheet-body {
+    display: none; padding: 4px 24px 20px;
+  }
+  .sheet.open .sheet-body { display: block; }
+  table.ref {
+    border-collapse: collapse; width: 100%;
+    font-size: 13.5px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid rgba(100,116,139,.2);
+    padding: 7px 12px; text-align: center;
+  }
+  table.ref th { background: rgba(29,78,216,.06); font-weight: 700; }
+  table.ref td.rowhead { font-weight: 700; background: rgba(22,163,74,.05); white-space: nowrap; }
+  table.ref td .ans { color: #15803d; font-weight: 800; }
+  .sheet .sheet-hint { font-size: 12.5px; color: #94a3b8; margin-top: 10px; }
+  code {
+    background: rgba(100,116,139,.12); border-radius: 5px;
+    padding: 1px 6px; font-size: .92em;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: #334155;
+  }
+  .gh-link {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(31,60,110,.12);
+    color: #1f2937;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .gh-link:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(31,60,110,.18); }
+  .gh-link svg { width: 22px; height: 22px; fill: currentColor; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .q-card, header.card { box-shadow: none; backdrop-filter: none; background: #fff; }
+    .q-card.collapsed .q-body { display: block; }
+    .q-card.collapsed ul.opts { display: block; }
+    .chip.btn, .gh-link { display: none; }
+    .todo textarea { border: 1px solid #94a3b8; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="card">
+  <h1>📚 MotrixLab 第五期结营作业 · MotrixArena S1 越障导航（第一阶段）</h1>
+  <p class="sub">官方仓库 <b>MotrixArena-S1</b> 分支 · starter kit 地形资产 · skrl PPO（torch）· <a href="https://tcnmf6tdu5z9.feishu.cn/wiki/FvpZwap1Yi4lP3kVS5IcChz6nqd" target="_blank">飞书作业原文 ↗</a></p>
+  <div class="chips">
+    <span class="chip">完成标准：机器人走到 2026 平台</span>
+    <span class="chip blue">VBot · vbot_navigation_section01 · 4096 envs · seed 42</span>
+    <span class="chip amber">实践报告 · 无选择题</span>
+    <span class="chip btn" id="toggleAll" role="button" tabindex="0">折叠全部</span>
+  </div>
+</header>
+
+<!-- ================= 一、任务理解与环境搭建 ================= -->
+<section>
+  <div class="sec-head"><h2>一、任务理解与环境搭建</h2><span class="score">作业目标 1、2</span></div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">1.1</span><span class="qtext">本次结营作业的任务是什么？</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="app-desc">围绕 MotrixArena S1 比赛中的「越障导航」赛段完成实践。本次要求与比赛计分规则不同：不追求得分，只完成越障导航赛段的第一阶段，最终让机器人走到 2026 平台即视为完成。提交内容需要包含运行结果录屏、关键运行命令、过程说明、遇到的问题及解决方式、最终结果说明。</div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">任务拆开看就是三件事：把官方指定的 MotrixArena-S1 分支环境跑起来；
+把官方 starter kit 里的越障导航地形资产装进仓库并注册环境；
+在这个环境里训练一个能从起点出发、爬上 2026 平台的策略，并录下回放。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">1.2</span><span class="qtext">开发环境搭建的关键步骤与命令</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 1. 官方仓库指定分支
+git clone --branch MotrixArena-S1 https://github.com/Motphys/MotrixLab.git
+cd MotrixLab
+
+# 2. 安装依赖（Windows 用 torch 训练后端，jax 那套 extra 仅支持 linux）
+uv sync --all-packages --extra skrl-torch
+
+# 3. starter kit（README 里给出的官方下载地址，约 559MB）
+curl -L -o starter_kit.zip https://dist.bj.bcebos.com/motphys-arena/starter_kit.zip
+# 解压得到 navigation1.zip（平地导航）与 navigation2.zip（越障导航）
+
+# 4. 按 kit 内 ReadMe 把越障导航资产装进仓库
+#    navigation2/navigation/vbot_0218/navigation_vbot.zip 解压到
+#    motrix_envs/src/motrix_envs/ 下，得到 vbot 环境包（cfg + 5 个 section 环境 + 地形 XML）
+#    把 vbot_0218/cfgs.py 复制到 motrix_rl/src/motrix_rl/cfgs.py 覆盖原文件
+
+# 5. 接线注册：motrix_envs/src/motrix_envs/__init__.py 改为
+from . import basic, locomotion, manipulation, vbot  # noqa: F401
+
+# 6. 自检：环境名注册成功即可开始训练
+uv run scripts/view.py --env vbot_navigation_section01</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">1.3</span><span class="qtext">遇到的问题及解决方式</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">问题一：按 ReadMe 替换 cfgs.py 后训练启动即报
+  ValueError: Environment 'vbot_navigation_section02' is not registered in env_registry.
+排查：motrix_rl 的注册器在导入时会校验每个 @rlcfg 名字必须已有同名 @envcfg 环境。
+kit 包里的 cfgs.py 给 section02、section03 注册了训练配置，但随包发布的环境侧
+cfg.py 只注册到 section013，这两个名字在当前包里不存在，属于 starter kit 自身的
+版本错配。解决：把 cfgs.py 里这两处 @rlcfg 装饰注释掉（本次只跑第一阶段用不到）。
+
+问题二：装完导航 anymal_c 后报 Environment 'anymal_c_navigation_flat' is already
+registered。排查发现本仓库 locomotion/anymal_c 本身就注册了这个名字（就是平地导航
+示例），不需要再装 kit 里那份，删掉自建包即可。ReadMe 说要删除 locomotion/anymal_c
+再换 kit 版本，实际两者内容等价，保留原版更省事。
+
+问题三：train.py 默认训练后端是 jax，本机是 Windows + NVIDIA 卡，启动时显式加
+--train-backend torch。kit 自带的演示权重是 .pickle（jax 格式），Windows 下不便加载，
+后面回放用自己的 torch 权重（.pt）。
+
+问题四：第一版奖励训出来"只会活着不会走"。存活步数 412 涨到 3198，但平均离目标
+距离几乎不动——摔倒惩罚 -20/步把探索的期望收益压成了负数，站着不动反而是局部最优。
+降到 -8/步、接近奖励每米 4 分提到 12 分、再加防停滞罚之后，距离才实打实往下降。
+
+问题五：课程第一版的到达判定带了 z>1.2 的平台高度门槛，但前四级课程目标在地面和
+坡道上，高度永远到不了 1.2，成功率恒 0、课程永远不升级。改成前四级只看平面位置、
+最终级（2026 平台）才查高度。排查这种"指标不动"的坑，把 metrics 写进 TensorBoard
+再看曲线最直观。
+
+另有一个环境侧的坑：一次训练进程在后台静默崩了（退出码 0xFFFFFFFF，原生层硬崩，
+没有 Python traceback，内存也充足不是 OOM），靠日志时间戳才发现。所以后面训练
+都盯着心跳和日志新鲜度看护，checkpoint 每 1000 步落盘也正好兜底。
+
+第一版回放自测还暴露三个行为问题（详见 2.6）：横着走是因为奖励只看速度方向
+不看头朝哪；登台就摔是因为停稳奖励没有姿态门控、侧躺恰好卡在惩罚缝隙里白住；
+加途经点后又踩了 min_distance 账本不随目标切换重置的坑，狗收完第一个点就
+理性躺平。奖励工程就是这样，每个"看起来对"的项都要拿曲线和回放盯着验证。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">1.4</span><span class="qtext">地形资产的获取与更新说明</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">作业给的资产更新链接（starter kit 更新）内容是 vbot_0218 资产包，修复三件事：
+红包等外形渲染、越障导航三阶段拼接、机器狗在 2026 平台处掉落。
+官方 README 指定的 starter_kit.zip（2026-02-19 打包）里已经带了这个 vbot_0218 目录
+（navigation_vbot.zip 2026-02-18 构建），kit 的 ReadMe 也写明了对应的 0215/0218 更新
+说明，本次安装用的就是这份已含修复的资产。
+
+验证：scene_section01.xml（三阶段拼接整体地图）引用的视觉/碰撞模型为
+  <model name="section01V" file="0202_V_section01.xml"/>   视觉（含 2026 发光标识 V_2026_LIGHT）
+  <model name="section01C" file="0126_C_section01.xml"/>   碰撞（0218 修正的第一阶段碰撞模型）
+2026 发光标识在 0202_V_section01.xml 第 70 行：pos="0.0 7.789 1.0088"，正好立在
+目标点 (0, 7.8) 旁，训练环境与更新资产是对上的。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二、任务分析与奖励设计 ================= -->
+<section>
+  <div class="sec-head"><h2>二、任务分析与奖励设计</h2><span class="score">作业目标 3 · 核心实践</span></div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">2.1</span><span class="qtext">第一阶段场景结构分析</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="app-desc">vbot_navigation_section01 使用三阶段拼接地图 scene_section01.xml，第一阶段对应其中 0～10.2m 的一段。机器人出生后要穿过起伏地形、爬上 15° 坡道，再登上 2026 平台。</div>
+      <div class="todo">
+        <table class="ans">
+          <tr><th>元素</th><th>位置 / 尺寸</th><th>说明</th></tr>
+          <tr><td>出生点</td><td>(0, -2.4, 0.5)，±0.1m 随机</td><td>cfg.py:268，起步地面高 z=0</td></tr>
+          <tr><td>目标点</td><td>(0, 7.8)，出生点 +10.2m</td><td>cfg.py:294 固定目标；2026 发光标识旁</td></tr>
+          <tr><td>起伏地形</td><td>y 0～3.2m</td><td>hfield 高度场 + 低矮台面，高度 z≈0</td></tr>
+          <tr><td>坡道</td><td>y 3.2～5.8m，15° 木质坡</td><td>碰撞盒 5×2.5×0.25 绕 x 轴斜置</td></tr>
+          <tr><td>2026 平台</td><td>y 7.3～8.3m，顶面 z≈1.29m</td><td>碰撞盒 5×1×0.25 @ z=1.044，即第一阶段终点</td></tr>
+          <tr><td>边界围栏</td><td>x=±5.25，高 ≈2.45m</td><td>防止跑出赛道</td></tr>
+          <tr><td>回合限制</td><td>40s / 4000 步</td><td>cfg.py:263，超时算 truncated</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">2.2</span><span class="qtext">官方环境里什么是现成的、什么要自己做</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="app-desc">starter kit 里的环境骨架是完整的：观测已经拼好 54 维（本体系线速度/角速度、重力投影、关节角/关节速、上步动作、速度指令、位置误差、朝向误差、距离、到达标志），速度指令由内置 P 控制器按目标点生成，目标标记和朝向箭头也会随目标移动。真正留空的是奖励和终止这两个函数，这正是比赛要求参赛者自己设计的部分。</div>
+      <div class="todo">
+        <table class="ans">
+          <tr><th>截图项</th><th>文件路径（相对仓库根）</th><th>函数</th><th>关键行号</th><th>内容</th></tr>
+          <tr><td>原始空奖励</td><td>motrix_envs/src/motrix_envs/vbot/vbot_section01_np.py</td><td>_compute_reward（改前）</td><td>490 起</td><td>返回 0，改前 stub</td></tr>
+          <tr><td>原始空终止</td><td>motrix_envs/src/motrix_envs/vbot/vbot_section01_np.py</td><td>_compute_terminated（改前）</td><td>465 起</td><td>恒 False，改前 stub</td></tr>
+          <tr><td>官方参考实现</td><td>motrix_envs/src/motrix_envs/locomotion/anymal_c/anymal_c_np.py</td><td>_compute_reward</td><td>311 起</td><td>平地导航完整奖励，本次设计的模板</td></tr>
+          <tr><td>奖励配置项</td><td>motrix_envs/src/motrix_envs/vbot/cfg.py</td><td>RewardConfig.scales</td><td>93～126</td><td>官方给的建议权重表</td></tr>
+          <tr><td>我的奖励实现</td><td>motrix_envs/src/motrix_envs/vbot/vbot_section01_np.py</td><td>_compute_reward（改后）</td><td>490～588</td><td>接近/跟踪/到达/停稳/防停滞/摔倒，分项进 TensorBoard</td></tr>
+          <tr><td>我的终止实现</td><td>motrix_envs/src/motrix_envs/vbot/vbot_section01_np.py</td><td>_compute_terminated（改后）</td><td>465～487</td><td>翻车/坠出/数值保护</td></tr>
+          <tr><td>课程定义与升级</td><td>motrix_envs/src/motrix_envs/vbot/vbot_section01_np.py</td><td>__init__ + reset + _compute_reward</td><td>94～96 / 591 起 / 578～585</td><td>五级距离课程 + EMA 升级</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">2.3</span><span class="qtext">第一阶段的奖励设计</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># vbot_section01_np.py::_compute_reward 最终版（v1 -> v6 共五轮迭代，见 1.3/2.6）
+# 走近目标：以历史最近距离算改进量。v1 每米 4 分学会原地站着不死，v2 提到 12 分
+approach_reward = np.clip((info["min_distance"] - distance_to_target) * 12.0, -1.0, 1.0)
+
+# 防原地打转：距离连续 250 步不再下降就罚（v6 加到 -1.0/步，给"接着走"加压）
+stall_penalty = np.where(info["stall_steps"] > 250.0, -1.0, 0.0)
+
+# 跟踪内置 P 控制器的速度指令（拉着狗朝目标走的"缰绳"）
+tracking_lin_vel = 2.0 * exp(-||v_cmd - v||^2 / 0.25)
+tracking_ang_vel = 0.3 * exp(-(w_cmd - w_z)^2 / 0.25)
+
+# 正向走（v5 新增，官方 cfg 的 heading_tracking 项）：头朝运动方向给分。
+# 权重 1.0 会逼步态重组报废旧技能，v6 软化为 0.4
+heading_tracking = 0.4 * exp(-(朝向误差/0.7)^2)，距离 0.5m 内不结算
+
+# 到达判定：前四级课程只看平面，最终级还要站上 1.29m 的平台（z>1.2）
+# 途经点（v5）：中间点 +3 一次性，切换时账本重开（详见 2.6 的坑）
+reached_all = distance_to_target < 0.3（最终级 and on_platform）
+route_bonus = 3.0（中间路点一次性）
+
+# 首次到达 +10；停稳奖励 v5 起加竖直门控（倾角 < 32° 才给），平台站立额外 +0.5/步
+arrival_bonus = 10.0（一次性）
+stop_bonus = reached_all & upright 时 2*(0.8*exp(-(v/0.2)^2) + 1.2*exp(-(|w_z|/0.1)^4))
+stand_platform = +0.5/步（站上平台且竖直）
+
+# 摔倒惩罚：-20（v1 压死探索）-> -8（v2）-> -4（v6）；阈值收紧到侧躺 > 72°
+fall_penalty = -4.0 若 倾角 > 72° 或底座 z < 0.15
+# 稳定性惩罚
+lin_vel_z -2.0 / ang_vel_xy -0.05 / torques -1e-5 / dof_vel -1e-4 / action_rate -0.001
+
+# 分项写 info["Reward"]（TensorBoard 每项曲线）+ info["metrics"]
+info["Reward"]  = rewards
+info["metrics"] = {nav_distance, nav_success, nav_stage, nav_wp}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">2.4</span><span class="qtext">终止条件设计</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># vbot_section01_np.py::_compute_terminated
+vel_extreme = 关节速度 NaN/Inf 或 > 1e6        # 数值保护，必终止
+flipped     = 重力投影 z 分量 > 0.5            # 倾角超 120°，基本翻不回来，终止
+sunk        = 底座 z < 0.12                    # 跌出地形，终止
+
+小磕碰、卡一下、滑下坡这些都不终止，让狗自己恢复接着走；真正的翻车和坠落才
+重置回合。section01 的碰撞模型里没有能按名字匹配到的终止接触对（启动时提示
+"未找到任何终止接触geom"），所以用姿态和高度这两个几何量兜底，不依赖接触传感器。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">2.5</span><span class="qtext">目标距离课程学习（v3 加入）</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="app-desc">10.2m 全程对从零学起的策略太难一步到位：早期探索根本摸不到 2026 平台，到达奖励永远是 0，PPO 没有梯度方向。参考亚军队伍的思路，把目标距离拆成由近及远的课程。</div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># vbot_section01_np.py
+# 五级课程：目标从 2m 逐步放到 10.2m（2026 平台）
+self.stage_offsets = [2.0, 4.0, 6.5, 8.5, 10.2]
+
+# reset 时按当前级采样目标（x 侧向 ±0.5m 抖动，y 是本级距离 ±0.5m）
+stage_y = self.stage_offsets[self._nav_stage_idx]
+target_offset = [U(-0.5, 0.5), U(stage_y - 0.5, stage_y + 0.5)]
+
+# _compute_reward 每步更新全队到达率 EMA，过 0.5 就升级
+self._success_ema = 0.995 * self._success_ema + 0.005 * mean(ever_reached)
+if self._success_ema > 0.5 and not 最后一级: 升级并把 EMA 清零
+
+级别设计对着地形走：2m 在起步平地，4m 进起伏地形，6.5m 压到 15° 坡道上，
+8.5m 过坡，10.2m 正好是 2026 平台。实测 8327 步升 stage 2、8727 步升 stage 3、
+9255 步升 stage 4，课程放开后 15000 步预算内到达率一度冲到 54%。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">2.6</span><span class="qtext">第二轮：正向走、登台站稳与途经奖励点路线</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="app-desc">第一版视频自测发现三个问题：机器狗横着走（头不朝前进方向）、登上平台就趴下、整段是直奔终点没有过程感。对着这三个问题把第七周的多目标 waypoint 思路搬了进来。</div>
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">正向走：补上 cfg 里一直没用官方项 heading_tracking（头朝运动方向给分）。
+第一版权重 1.0 压得太狠——步态被逼着整个重组，过山技能直接报废，狗收完第一个
+路点就原地站住不敢动。降到 0.4 软引导后技能保住、身体慢慢转正。
+
+登台站稳：停稳奖励加竖直门控（倾角 < 32° 才给分），平台上站立额外 +0.5/步；
+摔倒惩罚阈值从"翻过 90°"收紧到"侧躺超 72°"——之前 90° 侧躺正好卡在惩罚和
+终止的缝里，狗到达后躺平白住平台还照领停稳分。
+
+途经奖励点：最终级改成固定路线 (0,1.2) -> (0,3.0) -> (0,5.4) -> (0,7.8 平台)，
+到达当前点自动切换下一个（中间点 +3，终点 +10 沿用到达奖励），目标的切换直接
+改写 info["pose_commands"]，下一步的观测和速度指令自然转向，第七周 waypoint
+状态机的最小实现。
+
+排掉一个隐蔽 bug：路点切换后 min_distance 账本没重置，历史最近距离还停在上个
+点旁边，狗走往下一点全程吃 approach 的 -1/步"倒退"惩罚——收完 +3 站住不动是
+纯理性选择。切换时把 min_distance / stall_ref 参照新目标重开就好了。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三、训练 ================= -->
+<section>
+  <div class="sec-head"><h2>三、训练过程</h2><span class="score">作业目标 2</span></div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">3.1</span><span class="qtext">关键运行命令</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code"># 训练（cfgs.py 里 vbot_navigation_section01 默认 4096 并行环境、6144 万步预算、
+# 每 1000 个 timestep 存一次 checkpoint），本机 Windows + RTX 2080 Ti，约 85 分钟跑完
+CUDA_VISIBLE_DEVICES=1 uv run scripts/train.py --env vbot_navigation_section01 --train-backend torch --seed 42
+
+# 回放自己的权重（play 会自动找 runs 下最新一次训练的 best_agent）
+uv run scripts/play.py --env vbot_navigation_section01 --policy runs/vbot_navigation_section01/&lt;run&gt;/checkpoints/best_agent.pt --num-envs 1
+
+# 查看训练曲线
+uv run tensorboard.main --logdir runs/vbot_navigation_section01 --port 6006</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">3.2</span><span class="qtext">训练过程记录</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">训练 15000 timestep 全程 7 小时 41 分，seed 42，4096 并行环境，网络在 GPU
+（torch 2.7.0+cu128），物理仿真走 MotrixSim 的 CPU np 后端（这个分支所有环境只有 np 一种
+仿真后端）。
+
+第一版奖励直接照平地导航示例的权重抄（接近奖励每米 4 分、摔倒每步 -20），训到 4000 步
+就发现不对劲：存活步数从 412 涨到 3198，但平均离目标距离几乎不动（10.05 -> 9.38），
+机器人学会了"站着不动最划算"。把摔倒惩罚降到 -8、接近奖励提到每米 12 分、加防停滞罚
+重训后，距离开始实打实下降（9.94 -> 8.70）。
+
+再往后 15000 步里课程连升三级：8327 步升 stage 2（4m）、8727 步升 stage 3（6.5m）、
+9255 步升 stage 4（8.5m）。stage 1 时代成功率峰值 54%，换级后按惯例回落再爬，
+最终停在 stage 4 成功率 24%，最好的个体能踩到 8.5m 目标点 0.04m 误差。</pre>
+      </div>
+      <figure class="shot missing" data-file="train_log"><img src="../assets/week8/train_log.png" alt="训练终端输出：启动命令、seed 与训练进度"><video src="../assets/week8/train_log.mp4" controls preload="metadata"></video><figcaption>训练终端输出：启动命令、seed 与训练进度</figcaption></figure>
+      <figure class="shot missing" data-file="tb_curve"><img src="../assets/week8/tb_curve.png" alt="训练曲线：总奖励与到达率/距离"><video src="../assets/week8/tb_curve.mp4" controls preload="metadata"></video><figcaption>训练曲线：总奖励与到达率/距离</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">3.3</span><span class="qtext">训练产物</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">runs/vbot_navigation_section01/ 下按时间排了 5 个 run 目录：前三个是被我中途
+杀掉的迭代版本（v1 原地求生版、v2 调参版、v3 带课程但有 bug 的版本），正式交付的是
+26-12-07_17-47-49-054923_PPO 这个。
+
+checkpoints 每 1000 timestep 落一个盘，从 agent_1000 到 agent_15000 共 15 个，
+外加 skrl 自动跟踪评估奖励的 best_agent.pt。tfevents 是训练曲线数据源，
+回填的曲线图就是从它解析出来的。</pre>
+      </div>
+      <figure class="shot missing" data-file="run_dir"><img src="../assets/week8/run_dir.png" alt="运行目录与 checkpoints"><video src="../assets/week8/run_dir.mp4" controls preload="metadata"></video><figcaption>运行目录与 checkpoints</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 四、回放验证 ================= -->
+<section>
+  <div class="sec-head"><h2>四、回放验证：走到 2026 平台</h2><span class="score">作业目标 4 · 录屏</span></div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">4.1</span><span class="qtext">回放观察记录（导航探针逐秒数据）</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">用微调后的 agent_5000.pt 回放，seed 42，目标就是第一阶段的 10.2m 终点。
+
+t= 0s  pos=(  -0.02, -2.31, 0.50)  出发
+t= 5s  pos=(   0.12,  2.58, 0.44)  越过起伏地形
+t= 7s  pos=(   0.18,  4.52, 0.97)  正在爬 15° 坡道
+t= 9s  pos=(   0.15,  6.53, 1.49)  已经上到坡顶平台沿
+t=10s  pos=(   0.18,  7.55, 1.60)  距离目标 0.44m
+[REACHED] t=10.18s pos=(0.19, 7.69, 1.59)  站上 2026 平台，离目标点 0.19m
+t=11s  dist=0.27 停在目标点上（z=1.56，站立高度）
+之后 20 多秒保持在平台上距目标 0.3m 附近，速度归零吃停稳奖励。
+[done] verdict=SUCCESS  min_dist=0.187
+
+判定与设计一致：水平距离 < 0.3m 且底座高度 > 1.2m（平台顶面 1.29m），
+是"站上了 2026 平台"，不是贴着边沿擦过。</pre>
+      </div>
+      <figure class="shot missing" data-file="nav_probe"><img src="../assets/week8/nav_probe.png" alt="回放探针：逐秒位置、离目标距离与到达事件"><video src="../assets/week8/nav_probe.mp4" controls preload="metadata"></video><figcaption>回放探针：逐秒位置、离目标距离与到达事件</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">4.2</span><span class="qtext">运行结果录屏</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">广角机位录的完整过程：出发、过起伏地形、上坡、登台、停在 2026 平台目标点，
+录像在到达站定后收束（约 12 秒）。同一轨迹另有一段平台近景机位的特写录像，
+两段是同一次回放（seed 42 确定性策略，动作取分布均值）。</pre>
+      </div>
+      <figure class="shot missing" data-file="play_video"><img src="../assets/week8/play_video.png" alt="第一阶段完整回放录像"><video src="../assets/week8/play_video.mp4" controls preload="metadata"></video><figcaption>第一阶段完整回放录像（mp4）</figcaption></figure>
+      <figure class="shot missing" data-file="play_platform"><img src="../assets/week8/play_platform.png" alt="2026 平台近景特写录像"><video src="../assets/week8/play_platform.mp4" controls preload="metadata"></video><figcaption>2026 平台近景特写录像（mp4，同一次回放）</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">4.3</span><span class="qtext">关键过程抽帧</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">抽 4 个关键时刻：出发、越过起伏地形、爬上坡道、站上 2026 平台目标点。
+可以看到姿态一路是正常的四足步态，登上平台后立在发光的 2026 标识旁。</pre>
+      </div>
+      <figure class="shot missing" data-file="play_frames"><img src="../assets/week8/play_frames.png" alt="回放录像关键帧"><video src="../assets/week8/play_frames.mp4" controls preload="metadata"></video><figcaption>回放录像关键帧（出发 / 爬坡 / 登台 / 停稳）</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 五、结果与总结 ================= -->
+<section>
+  <div class="sec-head"><h2>五、最终结果与总结</h2><span class="score">作业目标 5</span></div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">5.1</span><span class="qtext">最终结果说明</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">完成标准达成：机器人从第一阶段起点 (0,-2.4) 出发，10.2 秒走到并站上 2026 平台
+（目标点 (0,7.8)，平台顶面高 1.29m），最小距离 0.187m，判定 SUCCESS。
+
+训练侧的数字：正式训练 15000 timestep（4096 并行环境、约 7.7 小时）把课程推到
+第 4 级（8.5m 目标，成功率 24%）；再从该权重热启动微调 5000 timestep（约 1.2 小时）
+钉在第 5 级直训平台，成功率爬到 45% 左右。回放用的是微调后的 agent_5000.pt。
+
+如实说明一个不足：到达之后策略用趴低的方式"停稳"（停稳奖励只约束速度为零，
+没约束姿态），从第 12 秒起它会慢慢伏到平台上而不是站着。要更漂亮的收尾，
+下一版应该给停稳奖励加一条姿态竖直的条件。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-title" role="button" tabindex="0" aria-expanded="true"><span class="qno">5.2</span><span class="qtext">过程小结</span><button class="q-copy" title="复制题目"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><span class="chev">▼</span></div>
+    <div class="q-body">
+      <div class="todo">
+        <span class="todo-label answer">回答内容：</span>
+        <pre class="code">这周最大的感受是"环境搭好只是上半场"。官方把奖励函数留成空函数，curve 怎么
+画、摔倒罚多重、到达怎么判，全都要自己定，定错一项训练就往歪了走。
+奖励结构抄了官方平地导航示例的思路（速度跟踪 + 接近进度 + 首次到达 + 停稳），
+再加一条高度门槛保证是"站上平台"而不是"贴着平台边"。翻车用姿态角兜底而不是
+接触传感器，是因为这版地形里终止接触对匹配不到名字，这也算踩过才知道的坑。
+第二、三赛段（10～30m）地图已经拼好了，后续想继续，把这套奖励分段平移过去再
+调 spawn 就行。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 答题卡总览 ================= -->
+<section class="sheet collapsed" id="answerSheet">
+  <div class="sheet-toggle" id="sheetToggle" role="button" tabindex="0" aria-expanded="false">
+    <span class="sheet-title"><span class="dot">●</span> 内容总览</span><span class="chev">▼</span>
+  </div>
+  <div class="sheet-body">
+    <table class="ans">
+      <tr><th>小节</th><th>内容</th></tr>
+      <tr><td>1.1 任务说明</td><td>越障导航第一阶段，走到 2026 平台即完成，不按比赛计分</td></tr>
+      <tr><td>1.2 环境搭建</td><td>官方分支 clone + starter kit 资产安装 + vbot 环境注册</td></tr>
+      <tr><td>1.3 问题与解决</td><td>cfgs.py 环境名错配 / anymal_c 重复注册 / jax→torch 后端 / 奖励局部最优两轮迭代 / 课程 z 门槛 / 后台静默崩溃</td></tr>
+      <tr><td>1.4 资产更新</td><td>starter kit 已含 0218 修复版 vbot_0218，场景引用已验证</td></tr>
+      <tr><td>2.1 场景结构</td><td>出生 (0,-2.4) → 起伏地形 → 15° 坡 → 2026 平台 (0,7.8) 顶高 1.29m</td></tr>
+      <tr><td>2.2 官方空实现</td><td>奖励/终止留空给参赛者，平地导航示例为参考模板</td></tr>
+      <tr><td>2.3 奖励设计</td><td>速度跟踪 + 接近进度(每米12分) + 首到 10 分 + 停稳 + 防停滞 + 摔倒 -8/步</td></tr>
+      <tr><td>2.5 课程学习</td><td>目标 2/4/6.5/8.5/10.2m 五级，全队到达率 EMA 达标自动升级</td></tr>
+      <tr><td>2.6 第二轮设计</td><td>正向走(heading 0.4 软引导) + 登台站稳(竖直门控) + 途经奖励点路线(第七周 waypoint)</td></tr>
+      <tr><td>2.4 终止设计</td><td>翻车(姿态角)/坠出(高度)/数值保护终止，小磕碰不终止</td></tr>
+      <tr><td>3.1 关键命令</td><td>train 4096 envs seed 42 / stage-5 微调 / 回放录像 / tensorboard</td></tr>
+      <tr><td>3.2 训练记录</td><td>见训练终端输出与曲线图</td></tr>
+      <tr><td>3.3 训练产物</td><td>见运行目录图</td></tr>
+      <tr><td>4.1 回放观察</td><td>见导航探针逐秒数据</td></tr>
+      <tr><td>4.2 录屏</td><td>第一阶段完整回放 mp4（广角）+ 2026 平台近景特写 mp4</td></tr>
+      <tr><td>4.3 抽帧</td><td>出发 / 起伏地形 / 坡道 / 平台目标点</td></tr>
+      <tr><td>5.1 最终结果</td><td>t=10.18s 站上 2026 平台，min_dist 0.187m，判定 SUCCESS</td></tr>
+      <tr><td>5.2 过程小结</td><td>奖励设计经验与踩坑记录</td></tr>
+    </table>
+    <p class="sheet-hint">各小节正文与上方内容一致。</p>
+  </div>
+</section>
+
+<footer style="text-align:center;color:#94a3b8;font-size:12.5px;margin-top:8px;">MotrixLab 第五期 · 结营作业 · MotrixArena S1 越障导航第一阶段</footer>
+
+</div>
+
+<script>
+(function () {
+  var titles = document.querySelectorAll('.q-title');
+  titles.forEach(function (t) {
+    var toggle = function () {
+      var card = t.closest('.q-card');
+      var collapsed = card.classList.toggle('collapsed');
+      t.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      syncBtn();
+    };
+    t.addEventListener('click', toggle);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  var btn = document.getElementById('toggleAll');
+  var cards = function () { return Array.prototype.slice.call(document.querySelectorAll('.q-card')); };
+  var syncBtn = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    btn.textContent = open ? '折叠全部' : '展开全部';
+  };
+  var toggleAll = function () {
+    var open = cards().some(function (c) { return !c.classList.contains('collapsed'); });
+    cards().forEach(function (c) {
+      c.classList.toggle('collapsed', open);
+      var t = c.querySelector('.q-title');
+      if (t) t.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    syncBtn();
+  };
+  btn.addEventListener('click', toggleAll);
+  btn.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAll(); }
+  });
+
+  // 截图/视频占位探测：png 或 mp4 任一存在即显示，都没有则保持占位态
+  document.querySelectorAll('figure.shot').forEach(function (fig) {
+    var base = fig.getAttribute('data-file');
+    var img = fig.querySelector('img');
+    var video = fig.querySelector('video');
+    function settle() {
+      var okImg = img && img.complete && img.naturalWidth > 0;
+      var okVid = video && video.readyState >= 2;
+      if (okImg || okVid) {
+        fig.classList.remove('missing');
+        if (img) img.style.display = okImg ? '' : 'none';
+        if (video) video.style.display = okVid ? '' : 'none';
+      } else {
+        fig.classList.add('missing');
+        if (img) img.style.display = 'none';
+        if (video) video.style.display = 'none';
+      }
+    }
+    if (img) { img.addEventListener('load', settle); img.addEventListener('error', settle); }
+    if (video) { video.addEventListener('loadeddata', settle); video.addEventListener('error', settle); }
+    settle();
+  });
+
+  // 每题复制按钮：复制题干 + 选项（含标绿答案）+ 回答内容
+  function buildCopyText(card) {
+    var title = card.querySelector('.q-title');
+    var qno = title.querySelector('.qno');
+    var qtext = title.querySelector('.qtext');
+    var lines = [];
+    var no = qno ? qno.textContent.trim() : '';
+    var q = qtext ? qtext.textContent.replace(/\s+/g, ' ').trim() : '';
+    lines.push(no ? no + ' ' + q : q);
+    card.querySelectorAll('ul.opts li').forEach(function (li) {
+      var letter = li.querySelector('.letter');
+      var text = li.querySelector('span:last-of-type');
+      var mark = li.classList.contains('correct') ? ' ✓' : '';
+      lines.push((letter ? letter.textContent.trim() : '') + ' ' + (text ? text.textContent.replace(/\s+/g, ' ').trim() : '') + mark);
+    });
+    card.querySelectorAll('.app-desc').forEach(function (el) {
+      lines.push(el.textContent.replace(/\s+/g, ' ').trim());
+    });
+    card.querySelectorAll('.todo').forEach(function (todo) {
+      lines.push('回答内容：');
+      todo.querySelectorAll('pre.code, table.ans tr').forEach(function (el) {
+        if (el.tagName === 'TR') {
+          var cells = el.querySelectorAll('th, td');
+          var row = [];
+          cells.forEach(function (c) { row.push(c.textContent.replace(/\s+/g, ' ').trim()); });
+          lines.push(row.join(' | '));
+        } else {
+          lines.push(el.textContent.trimEnd());
+        }
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll('.q-copy').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();  // 不触发题目折叠
+      var card = btn.closest('.q-card');
+      var text = buildCopyText(card);
+      var done = function () {
+        btn.classList.add('copied');
+        btn.title = '已复制';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.title = '复制题目';
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  // 底部答题卡总览折叠
+  var sheet = document.getElementById('answerSheet');
+  var sheetToggle = document.getElementById('sheetToggle');
+  sheetToggle.addEventListener('click', function () {
+    var open = sheet.classList.toggle('open');
+    sheet.classList.toggle('collapsed', !open);
+    sheetToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 图片大图查看（lightbox）
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = '<img alt="大图预览"><span class="lb-close" title="关闭">×</span>';
+  document.body.appendChild(lightbox);
+  var lbImg = lightbox.querySelector('img');
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lbImg.src = '';
+  }
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      if (!img.complete || img.naturalWidth === 0) return;
+      lbImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
